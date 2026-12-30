@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Курс-тренажер з Google Таблиць українською: коротке відео, зрозумілий текст і практика прямо на сторінці.">
 <title>Полюбити таблиці</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a7145'/%3E%3Cpath d='M7 8h18v16H7zM7 13.3h18M7 18.7h18M14 8v16' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:title" content="Полюбити таблиці"><meta property="og:description" content="Курс із Google Таблиць: дивишся, пробуєш у тренажері й одразу повторюєш у справжній таблиці.">
+<meta property="og:url" content="https://hryhorenko0608.github.io/krapka-z-komoyu/kurs/"><meta property="og:image" content="https://hryhorenko0608.github.io/krapka-z-komoyu/kurs/img/oblozhka.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Курс із Google Таблиць українською для початківців. Людина дивиться відеоурок із субтитрами, читає конспект зі скрінами, виправляє таблицю в тренажері на сторінці й відповідає на запитання. Світла сторінка із зеленим акцентом. Інші назви: навчання Google Sheets, тренажер з таблиць, онлайн-курс.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -42,6 +45,8 @@ button{font:inherit;color:inherit}
 .intro h1{font-size:clamp(38px,5.6vw,62px)}
 .intro p{margin:18px 0 28px;font-size:20px}
 .demo{background:var(--soft);border-radius:16px;padding:22px}
+.demo .mini.four{grid-template-columns:1fr 1.1fr 1fr .8fr}.watch.mess{grid-template-columns:minmax(0,1fr) minmax(0,520px)}.demo .mini.four span{padding:8px 10px}
+.how{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.how li{border-top:4px solid var(--go);padding-top:12px}.how b{display:block;font-weight:600}.how span{display:block;font-size:16px;line-height:1.4;color:var(--muted);margin-top:4px}
 .demo .mini{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1.1fr 1fr;font:15px Arial,sans-serif}
 .demo .mini span{padding:10px;border:0 solid #e1e6e2;border-width:0 1px 1px 0;white-space:nowrap;overflow:hidden;transition:background .5s,color .5s}
 .demo button{margin-top:16px;background:#fff;border:1.5px solid var(--go);color:var(--go);border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
@@ -191,7 +196,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
 @media (max-width:820px){
   body{font-size:17px}
   .top{padding:10px 18px}.home{padding-inline:18px}
-  .intro{grid-template-columns:minmax(0,1fr)}
+  .intro,.watch.mess{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr);gap:0;margin-top:40px}.how li{border-top:1px solid var(--line);padding:12px 0}
   .course{grid-template-columns:minmax(0,1fr)}.side{display:none}
   .main{padding:22px 18px 56px}
   .watch video,.full video{min-height:0;max-height:none}
@@ -210,7 +215,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
   <div class="intro">
     <div>
       <h1>Полюбити таблиці</h1>
-      <p>Курс із Google Таблиць для тих, хто їх побоюється. В уроці ти дивишся, читаєш і одразу пробуєш.</p>
+      <p>Курс із Google Таблиць для тих, хто їх побоюється. Спершу пробуєш у тренажері, де нічого не зламаєш, а потім робиш те саме у справжній таблиці.</p>
       <button class="btn" id="start" type="button"></button>
     </div>
     <div class="demo">
@@ -218,6 +223,13 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
       <button id="tidy" type="button"></button>
     </div>
   </div>
+  <ol class="how" aria-label="Як побудований урок">
+    <li><b>Подивись</b><span>відео без звуку, текст у кадрі</span></li>
+    <li><b>Прочитай</b><span>короткий конспект зі скрінами</span></li>
+    <li><b>Спробуй</b><span>тренажер підкаже, де помилка</span></li>
+    <li><b>Перевір себе</b><span>запитання з поясненнями</span></li>
+    <li><b>У своїй таблиці</b><span>те саме у Google Таблицях</span></li>
+  </ol>
   <h2>Модуль 1. Таблиця, яку приємно відкрити</h2>
   <ul class="list" id="lessons"></ul>
   <details><summary>Що буде далі: ще сім модулів і бонус</summary><ul class="list" id="plan"></ul></details>
@@ -234,6 +246,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
 
       <section class="watch" id="s0">
         <div><p class="muted" id="who"></p><blockquote id="story"></blockquote><div class="chap" id="chap" role="group" aria-label="Розділи відео"></div><button class="btn" type="button" data-go="1">Далі: прочитати</button></div>
+        <div class="demo" id="mess" hidden><div class="mini four" id="messy" aria-hidden="true"></div></div>
         <video id="video" controls muted playsinline preload="metadata"></video>
       </section>
       <details class="words" id="words"><summary>Текст відео</summary><div id="said"></div></details>
@@ -268,7 +281,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
       <p class="where">Після шести уроків</p>
       <h1>Тепер у справжній таблиці</h1>
       <div class="real">
-        <p>У файлі дев'ять витрат на свято у дворі й повний безлад. Зроби з ним те саме, що й у тренажері.</p>
+        <p>У файлі дев'ять витрат на свято у дворі й повний безлад. Наведи в ньому лад. Уже робиш це після уроків? Відкрий ту саму копію: лишилося доробити й перевірити.</p>
         <a class="btn" id="copy" target="_blank" rel="noopener" hidden>Скопіювати собі</a>
         <p class="tip" id="soon" hidden>Таблиця для практики з'явиться тут найближчим часом.</p>
         <ol>
@@ -310,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
   // check(t) — що вже зроблено; note(t) — репліка, коли зроблено не те; win — фраза наприкінці.
   const MIX = ['left', 'center', 'right'];
   const tidy = id => ({a: 'AD'.includes(id[0]) ? 'left' : 'right'});
-  // Урок з полем full має п'ять кроків, решта поки три
+  // Урок з полем quiz має п'ять кроків, фінальний — три. card = [заголовок, завдання] для справжньої таблиці
   const LESSONS = [
     // Повний урок: п'ять кроків. read = конспект, more = друга задача без підказок, quiz = запитання, own = завдання для своєї таблиці
     {tab: 'Жива таблиця', about: 'підсумок, який рахує себе сам', full: true,
@@ -394,7 +407,18 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
       check: t => [t.only('b', true), t.only('f', 'head'), t.frozen, t.frozen && t.bottom],
       note: t => t.rest(1).some(id => t.fmt(id).b || t.fmt(id).f) ? 'Виділено зайве. Якщо помітне все, шапки знову не видно. Залиш оформлення тільки в рядку 1.'
         : ['b', 'f'].some(k => { const n = t.row(1).filter(id => t.fmt(id)[k]).length; return n && n < 3; }) ? 'Це лише частина шапки. Клікни на номер 1, і візьмеш увесь рядок.' : '',
-      win: 'Віка їде автобусом 2 і спить у наметі 5. І гадати не довелося.'},
+      win: 'Віка їде автобусом 2 і спить у наметі 5. І гадати не довелося.',
+      card: ['Справжня таблиця, крок 1: шапка', 'Скопіюй файл собі й відкрий аркуш «Свято». Зроби перший рядок жирним і синім, текст білим, і закріпи його. Копію збережи: у наступних уроках наводитимеш лад у ній далі.'],
+      quiz: [
+        {q: 'Гортаєш таблицю вниз, і назви стовпців зникають. Що зробиш?', a: [
+          ['Скопіюю шапку ще раз посередині таблиці', 'Ні. Другу шапку таблиця вважатиме даними, і вона заважатиме сортувати й рахувати.'],
+          ['Вигляд → Закріпити → 1 рядок', 'Так. Шапка лишиться на екрані, скільки не гортай.', 1],
+          ['Зроблю шапку жирною', 'Ні. Помітною вона стане, але під час прокрутки все одно зникне.']]},
+        {q: 'Треба пофарбувати всю шапку. Куди клікнеш спочатку?', a: [
+          ['На номер 1 ліворуч', 'Так. Виділиться весь перший рядок, і жодна назва не загубиться.', 1],
+          ['На першу клітинку, A1', 'Ні. Тоді зміниться лише одна клітинка, а решта шапки лишиться, як була.'],
+          ['На літеру A', 'Ні. Так виділиться весь стовпець A згори донизу.']]}],
+      own: ['Відкрий копію таблиці, з якою працюєш.', 'Зроби шапку помітною: жирний текст і один спокійний колір.', 'Закріпи її і прокрути таблицю донизу. Назви мають лишитися на місці.']},
 
     {tab: 'Рівні краї', about: 'текст ліворуч, числа праворуч',
       spots: [['colB', 'colC', 'right'], ['colA', 'colD', 'left'], ['colC']],
@@ -417,7 +441,18 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
         return c ? `Шапка стовпця ${c} лишилася збоку. Клікни на літеру ${c}, тоді візьмеш і її.`
           : t.al('B', 'right') && t.al('C', 'right') && t.al('A', 'left') && t.al('D', 'left') && /^C[2-6]$/.test(t.one) ? 'Є більша. Подивись, яке число найдовше.' : '';
       },
-      win: 'Футболки: 11 200 замість 9 600. Марко шукав це пів години, а тепер видно одразу.'},
+      win: 'Футболки: 11 200 замість 9 600. Марко шукав це пів години, а тепер видно одразу.',
+      card: ['Справжня таблиця, крок 2: рівні краї', 'Відкрий свою копію, аркуш «Свято». Витрати й імена притисни ліворуч, дати й суми праворуч, разом із шапкою. Ще немає копії? Зроби її тут.'],
+      quiz: [
+        {q: 'Чому суми краще ставити праворуч?', a: [
+          ['Так вимагають Google Таблиці', 'Ні. Таблиця рахує за будь-якого вирівнювання, це потрібно людям.'],
+          ['Одиниці стоять під одиницями, і більше число видно одразу', 'Так. Довше число виступає ліворуч, і порівнювати легко.', 1],
+          ['Щоб помістилося більше стовпців', 'Ні. Ширина стовпця від вирівнювання не змінюється.']]},
+        {q: 'Вирівнювання ніхто не чіпав, але одна сума стоїть ліворуч, а решта праворуч. Про що це каже?', a: [
+          ['Ця сума найменша', 'Ні. Від розміру числа це не залежить.'],
+          ['Стовпець завузький', 'Ні. У завузькому стовпці замість числа зазвичай видно решітки ###.'],
+          ['Це текст, а не число', 'Так. Числа самі стають праворуч, а текст ліворуч. Таку суму формула не порахує, про це наступний урок.', 1]]}],
+      own: ['Відкрий копію своєї робочої таблиці.', 'Клікай на літери стовпців: текст притисни ліворуч, числа й дати праворуч.', 'Перевір шапку: вона має стояти з того самого боку, що й дані.']},
 
     {tab: 'Дати й суми', about: 'чому таблиця іноді не бачить гроші',
       spots: [['C3', 'C5'], ['C1'], ['B5'], ['colB', 'date', 'colC', 'num']],
@@ -442,7 +477,22 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
         : t.edited('B5') && !t.day('B5') ? 'Таблиця не впізнала тут дату. Спробуй так: 12.06.2026'
         : ['C2', 'C3', 'C4', 'C5', 'C6'].some(id => t.fmt(id).n === 'date') ? 'Гроші стали датами! Нічого страшного: вибери стовпець C і натисни «1 000».'
         : ['C3', 'C5'].some(id => t.fmt(id).n === 'num' && typeof t.val(id) !== 'number') ? 'Кнопка «1 000» працює лише з числами, а «6850 грн» і «1040грн» — слова. Спершу залиш у C3 і C5 тільки цифри.' : '',
-      win: '29 470, точно як у чеках. Гроші нікуди не зникали: таблиця просто їх не бачила.'},
+      win: '29 470, точно як у чеках. Гроші нікуди не зникали: таблиця просто їх не бачила.',
+      card: ['Справжня таблиця, крок 3: числа й дати', 'Відкрий свою копію, аркуш «Свято». Прибери з сум «грн» і «тис.» (0,5 тис. — це 500), а замість слів постав дати. Субота — 22.08.2026, ігри для дітей купуємо до 21.08.2026. Має вийти 13 640.'],
+      quiz: [
+        {q: 'ШІ зробив тобі гарну таблицю. У стовпці суми 1800, «2 500 грн» і 950, а в підсумку 2750. Що не так?', a: [
+          ['Усе гаразд, ШІ не помиляється в рахунку', 'Ні. Додай сам: 1800 + 2500 + 950 = 5250. Підсумок завжди варто перевірити.'],
+          ['«2 500 грн» — це текст, і формула його пропустила', 'Так. 1800 + 950 = 2750. Прибери «грн», і вийде 5250.', 1],
+          ['У підсумку забули слово «грн»', 'Ні. Навпаки: через «грн» у клітинці сума й загубилася.']]},
+        {q: 'Де написати, що суми в гривнях?', a: [
+          ['Біля кожної суми', 'Ні. Тоді суми стануть текстом, і формули їх не побачать.'],
+          ['Ніде, і так зрозуміло', 'Ні. Через місяць чи в чужих руках це вже може бути неочевидно.'],
+          ['У шапці: Сума, грн', 'Так. Один раз у шапці, а в клітинках лише числа.', 1]]},
+        {q: 'Яку дату таблиця зможе відсортувати?', a: [
+          ['12.06.2026', 'Так. День, місяць і рік: таблиця розуміє, що це дата.', 1],
+          ['у п\'ятницю', 'Ні. Для таблиці це слово, і яка саме п\'ятниця, вона не знає.'],
+          ['після 10-го', 'Ні. Це примітка, а не дата. Їй місце в окремому стовпці.']]}],
+      own: ['Відкрий копію своєї робочої таблиці.', 'Знайди суми, що самі стали ліворуч або мають поруч «грн». Залиш у них лише цифри.', 'Додай кілька сум на калькуляторі й звір із підсумком.']},
 
     {tab: 'Кольори', about: 'як показати важливе й не втомити очі',
       spots: [['all', 'none'], ['row1', 'head'], ['colD', 'alert']],
@@ -458,13 +508,24 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
       start: (id, c, r) => ({b: r === 1, f: 'r' + (r * 5 + c * 2 + r % 3) % 6, n: id[0] === 'B' ? 'date' : id[0] === 'C' ? 'num' : '', ...tidy(id)}),
       tasks: [['Прибери строкату заливку.', 'Клікни на порожній кут ліворуч від літери A: виділиться все. Тоді «Без заливки».'],
         ['Зроби шапку синьою.', 'Клікни на номер 1, тоді «Синя».'],
-        ['Познач світло-червоним рядок, який горить.', 'Знайди статус «Прострочено», клікни на номер цього рядка, тоді «Світло-червона».']],
+        ['Познач світло-червоним рядок, де оплату прострочили.', 'Знайди статус «Прострочено», клікни на номер цього рядка, тоді «Світло-червона».']],
       check: t => { const f = id => t.fmt(id).f || ''; return [t.rest(1).every(id => !f(id).startsWith('r')) && t.row(1).every(id => !f(id).startsWith('r')), t.row(1).every(id => f(id) === 'head') && t.rest(1).every(id => f(id) !== 'head'), t.row(4).every(id => f(id) === 'alert') && t.all.every(id => +id.slice(1) === 4 || f(id) !== 'alert')]; },
       note: t => {
         const red = t.all.filter(id => t.fmt(id).f === 'alert'), blue = t.rest(1).some(id => t.fmt(id).f === 'head');
         return blue ? 'Синій лишаємо тільки шапці. З решти рядків його прибери.' : red.some(id => +id.slice(1) !== 4) ? 'Горить лише один рядок. Подивись на стовпець «Статус».' : red.length && red.length < 4 ? 'Познач увесь рядок: клікни на його номер ліворуч.' : '';
       },
-      win: 'Намети! Їх мали оплатити ще 2 червня. Тепер це видно за секунду.'},
+      win: 'Намети! Їх мали оплатити ще 2 червня. Тепер це видно за секунду.',
+      card: ['Справжня таблиця, крок 4: кольори', 'Відкрий свою копію, аркуш «Свято». Прибери строкату заливку, а шапку знову зроби синьою. Далі в уроці 6 ще один тренажер, а потім аркуш «Перевірка» покаже, чи все вийшло.'],
+      quiz: [
+        {q: 'Колега пофарбував кожен рядок в інший колір, «щоб гарно». Що порадиш?', a: [
+          ['Додати ще кольорів, щоб рядки не повторювалися', 'Ні. Чим більше кольорів, тим важче знайти важливе.'],
+          ['Лишити колір шапці й тому, що потребує уваги', 'Так. Тоді око одразу бачить, куди дивитися.', 1],
+          ['Зробити весь текст жирним', 'Ні. Коли виділено все, не виділяється нічого.']]},
+        {q: 'Рядків багато, і око губить потрібний. Що допоможе?', a: [
+          ['Блідо-сіре чергування рядків', 'Так. Воно веде око вздовж рядка й не сперечається з важливим.', 1],
+          ['Яскраве чергування: жовтий і зелений', 'Ні. Яскраві смуги самі притягують увагу, і важливе в них губиться.'],
+          ['Порожній рядок після кожного', 'Ні. Порожні рядки заважають сортувати й фільтрувати.']]}],
+      own: ['Відкрий копію своєї робочої таблиці.', 'Клікни на кут ліворуч від літери A і скинь заливку.', 'Поверни колір лише шапці й тим рядкам, які справді потребують уваги.']},
 
     {tab: 'Сам на сам', about: 'врятуй таблицю без покрокових інструкцій',
       spots: [['C2', 'C5'], ['B4'], ['colB', 'date', 'colC', 'num'], ['C1'], ['colA', 'colD', 'left', 'colB', 'colC', 'right'], ['all', 'none', 'row1', 'bold', 'head', 'freeze']],
@@ -486,7 +547,9 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
       check: t => [t.val('C2') === 1350 && t.val('C5') === 2000 && t.raw('C11').startsWith('=') && t.val('C11') === 12990, t.col('B').slice(1, 10).every(id => t.day(id)) && t.day('B4') === '09.10.2026',
         t.col('B').slice(1, 10).every(id => t.fmt(id).n === 'date') && t.col('C').slice(1).every(id => t.fmt(id).n === 'num'), /грн|₴|гривн/i.test(t.raw('C1')),
         t.al('A', 'left') && t.al('D', 'left') && t.al('B', 'right') && t.al('C', 'right'), t.row(1).every(id => t.fmt(id).b) && t.only('f', 'head') && t.frozen],
-      note: t => !t.raw('C11').startsWith('=') ? 'Підсумок має рахувати формула. Натисни «Скасувати», щоб її повернути.' : '',
+      note: t => !t.raw('C11').startsWith('=') ? 'Підсумок має рахувати формула. Натисни «Скасувати», щоб її повернути.'
+        : t.col('C').slice(1, 10).some(id => t.edited(id) && typeof t.val(id) !== 'number') ? 'У сумі зайві літери, тому «Разом» її не рахує. Залиш у клітинці тільки цифри.'
+        : t.edited('B4') && !t.day('B4') ? 'Таблиця не впізнала тут дату. Спробуй так: 09.10.2026' : '',
       win: 'Модуль 1 пройдено! Тепер такі таблиці, як ця, не страшні. Лишилося повторити це у справжній.'}
   ];
 
@@ -758,8 +821,8 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
       f.append(...all, why); return f; }), go);
   }
   function own(){
-    const card = el('div', undefined, 'sheetcard'), go = el('button', n < LESSONS.length - 1 ? 'Наступний урок: ' + LESSONS[n + 1].tab : 'Далі', 'btn'), key = SAVE + '-svoia-' + (n + 1); let on = []; try { on = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
-    card.append(el('h3', 'Розминка: таблиця Ані у справжніх Google Таблицях'), el('p', 'Скопіюй її собі, відкрий аркуш «Виїзд» і зроби те саме, що в першій задачі. Має вийти 19 900.'));
+    const [cardT, cardP] = L.card || ['Розминка: таблиця Ані у справжніх Google Таблицях', 'Скопіюй її собі, відкрий аркуш «Виїзд» і зроби те саме, що в першій задачі. Має вийти 19 900.'], card = el('div', undefined, 'sheetcard'), go = el('button', n < LESSONS.length - 1 ? 'Наступний урок: ' + LESSONS[n + 1].tab : 'Далі', 'btn'), key = SAVE + '-svoia-' + (n + 1); let on = []; try { on = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+    card.append(el('h3', cardT), el('p', cardP));
     if (sheetId) { const a = el('a', 'Скопіювати собі', 'btn'); a.href = `https://docs.google.com/spreadsheets/d/${sheetId}/copy`; a.target = '_blank'; a.rel = 'noopener'; card.append(a); }
     const box = el('div'); box.append(...L.own.map((t, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !!on[i]; c.onchange = () => { on[i] = c.checked; try { localStorage.setItem(key, JSON.stringify(on)); } catch (e) {} mark(); }; l.append(c, el('span', t)); return l; }));
     const mark = () => { passed.own = L.own.every((_, i) => on[i]); steps(); }; passed.own = L.own.every((_, i) => on[i]);
@@ -799,7 +862,9 @@ footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);fon
     n = i; L = LESSONS[i]; round = 0; passed = {}; $('hint').textContent = 'Покажи, де це';
     $('where').textContent = `Урок ${i + 1} з ${LESSONS.length}`; $('title').textContent = L.title;
     $('who').textContent = L.who; $('story').replaceChildren(...el('p', L.story).childNodes); $('do').textContent = L.doit;
-    const v = $('video'); v.hidden = !L.video; $('s0').classList.toggle('solo', !L.video); $('s0').classList.toggle('full', !!L.full);
+    const v = $('video'); v.hidden = !L.video; $('s0').classList.toggle('mess', !L.video); $('mess').hidden = !!L.video;
+    if (!L.video) $('messy').replaceChildren(...L.rows.flatMap((cells, y) => cells.map((t, c) => { const f = L.start(name(c, y + 1), c, y + 1), x = el('span', t.startsWith('=') ? '9640' : t); x.style.textAlign = f.a; x.style.background = FILL[f.f]; return x; })));
+     $('s0').classList.toggle('full', !!L.full);
     if (L.video) { v.poster = `video/${L.video}.jpg`; v.src = `video/${L.video}.mp4`; v.setAttribute('aria-label', 'Відео без звуку, пояснення написані в кадрі. ' + L.alt); } else v.removeAttribute('src');
     const list = (tag, items) => { const x = el(tag); x.append(...items.map((s, k) => { const li = el('li'); li.append(el('span', s), ...(L.shots || []).filter(p => p.after === k + 1).map(shot)); return li; })); return x; };
     if (L.read) $('text').replaceChildren(...L.read.map(([k, ...x]) => BLOCK[k](...x))); else $('text').replaceChildren(el('p', L.why), ...(L.shots || []).filter(p => !p.after).map(shot), ...(L.names ? [names(L.names)] : []), ...(L.steps ? [el('h3', 'Як це зробити у Google Таблицях'), list('ol', L.steps)] : [list('ul', L.list)]), el('p', L.tip, 'tip'));
