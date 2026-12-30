@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Курс-тренажер з Google Таблиць українською: коротке відео, зрозумілий текст і практика прямо на сторінці.">
+<title>Полюбити таблиці</title>
+<meta name="claude:search" content="Курс із Google Таблиць українською для початківців. Людина дивиться відеоурок із субтитрами, читає конспект зі скрінами, виправляє таблицю в тренажері на сторінці й відповідає на запитання. Світла сторінка із зеленим акцентом. Інші назви: навчання Google Sheets, тренажер з таблиць, онлайн-курс.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Світла версія. Правило сторінки: на екрані щоразу лише одна дія і одна головна кнопка */
+:root{
+  --ink:#17231c;--muted:#56645b;--line:#d5dfd8;--soft:#eaf3ed;--paper:#fff;
+  --go:#0a7145;--go-dark:#075735;--mark:#0a5cff;--spot:#ffc21a;
+  --title:"Geologica","Segoe UI",Arial,sans-serif;--body:"Golos Text","Segoe UI",Arial,sans-serif;--mono:"JetBrains Mono",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--title);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}
+h2{font-size:26px}
+h3{font-size:20px}
+p{margin:0}
+a{color:var(--go);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1a66d6;outline-offset:2px}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font:600 18px/1.3 var(--body);border:0;border-radius:10px;background:var(--go);color:#fff;padding:14px 26px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--go-dark)}
+.link{background:none;border:0;padding:8px 0;color:var(--go);font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.top button{background:none;border:0;padding:6px 0;font:700 18px var(--title);letter-spacing:-.01em;cursor:pointer}
+.top .link{font:500 16px var(--body)}
+
+/* головна */
+.home{max-width:1080px;margin:0 auto;padding:clamp(32px,6vw,72px) 28px 80px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 56px;align-items:center}
+.intro h1{font-size:clamp(38px,5.6vw,62px)}
+.intro p{margin:18px 0 28px;font-size:20px}
+.demo{background:var(--soft);border-radius:16px;padding:22px}
+.demo .mini{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1.1fr 1fr;font:15px Arial,sans-serif}
+.demo .mini span{padding:10px;border:0 solid #e1e6e2;border-width:0 1px 1px 0;white-space:nowrap;overflow:hidden;transition:background .5s,color .5s}
+.demo button{margin-top:16px;background:#fff;border:1.5px solid var(--go);color:var(--go);border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
+details{margin-top:36px}
+summary{cursor:pointer;font:600 19px var(--title);padding:10px 0}
+#plan .row{grid-template-columns:minmax(0,1fr) auto}
+.home h2{margin:64px 0 16px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list .row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:14px 8px}
+.list button.row{cursor:pointer}
+.list button.row:hover{background:var(--soft)}
+.list b{font-weight:600}
+.list small{display:block;font-size:16px;color:var(--muted)}
+.list em{font-style:normal;font-size:16px;color:var(--muted)}
+.list button.row em{color:var(--go);font-weight:600}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:#fff;font:600 15px var(--body);color:var(--muted);flex:none}
+.won>.dot{background:var(--go);border-color:var(--go);color:#fff}
+
+/* урок: ліворуч список, праворуч один крок */
+.course{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.side{background:var(--soft);padding:26px 16px}
+.side p{padding:0 10px 12px;font:600 16px/1.35 var(--title)}
+.side button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 10px;font-size:17px;cursor:pointer}
+.side button:hover{background:#dcebe1}
+.side button[aria-current]{background:#fff;font-weight:600}
+.side button[aria-current] .dot{border-color:var(--go);color:var(--go)}
+.side button.won[aria-current] .dot{color:#fff}
+.main{padding:30px clamp(20px,3.6vw,52px) 72px;max-width:1080px}
+.where{color:var(--muted);font-size:16px;margin-bottom:6px}
+.steps{display:flex;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+.steps li{flex:1}
+.steps button{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;background:none;border:0;border-bottom:4px solid var(--line);padding:4px 2px 10px;color:var(--muted);font-weight:500;text-align:left;cursor:pointer}
+.steps button .dot{width:28px;height:28px;font-size:14px}
+.steps button.past{border-color:var(--go)}
+.steps button[aria-current]{border-color:var(--go);color:var(--ink);font-weight:600}
+.steps button[aria-current] .dot{background:var(--go);border-color:var(--go);color:#fff}
+
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:24px 44px;align-items:center}
+.watch.solo{grid-template-columns:minmax(0,1fr)}
+.watch blockquote{margin:0 0 24px;font:500 clamp(21px,2.3vw,27px)/1.35 var(--title);letter-spacing:-.01em;max-width:26em}
+.watch video{display:block;width:100%;max-height:calc(100vh - 290px);min-height:300px;aspect-ratio:1;object-fit:contain;background:var(--soft);border-radius:14px}
+.read{max-width:680px;display:grid;gap:18px}
+.read ol,.read ul{margin:0;padding-left:1.4em;display:grid;gap:10px}
+.read h3{margin-top:8px}
+.tip{background:#fff5d6;border-radius:12px;padding:14px 18px;font-size:17px}
+.read .btn{justify-self:start;margin-top:6px}
+/* скріни справжньої таблиці із синіми рамками; номер на рамці = номер кроку */
+.read{max-width:900px;grid-template-columns:minmax(0,1fr)}.read ol,.read ul{grid-template-columns:minmax(0,1fr)}.read>p,.read>h3,.read li>span{max-width:680px}.read li>span{display:block}
+.shot{margin:14px 0 8px;width:fit-content;max-width:100%;overflow-x:auto;background:var(--soft);border-radius:14px;padding:26px 34px 22px}
+.shot .pic{position:relative;border:1px solid #c9d3cc}
+.shot img{display:block;width:100%;height:auto}
+.shot b{position:absolute;border:3px solid var(--mark);border-radius:6px;box-shadow:0 0 0 2px #fff,inset 0 0 0 1px #fff}
+.shot i{position:absolute;left:-31px;top:calc(50% - 12px);font:600 14px/24px var(--body);width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;text-align:center;box-shadow:0 0 0 2px #fff}
+.shot b.r i{left:auto;right:-31px}.shot b.t i,.shot b.d i{left:calc(50% - 12px)}.shot b.t i{top:-31px}.shot b.d i{top:auto;bottom:-31px}
+.shot figcaption{margin-top:14px;font-size:16px;color:var(--muted)}
+.names{list-style:none;padding:0!important}.names li{display:flex;gap:12px;align-items:baseline}
+.names i{font:600 14px/24px var(--body);width:24px;height:24px;border-radius:50%;background:var(--mark);color:#fff;text-align:center;flex:none}
+
+.steps.five{gap:6px}.steps.five li{flex:1 1 auto}.steps.five b{white-space:nowrap}
+.err{margin:14px 0 -8px;font:600 19px/1.35 var(--title);max-width:680px}
+/* повний урок: розділи відео, приклади, запитання */
+.full{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,600px)}
+.full blockquote{margin:6px 0 20px}
+.full video{max-height:calc(100vh - 250px);background:#0f2a1c}
+.chap{display:grid;margin-bottom:22px}
+.chap button{display:flex;gap:14px;background:none;border:0;border-radius:8px;padding:7px 10px;margin-left:-10px;text-align:left;font-size:17px;cursor:pointer}
+.chap button:hover{background:var(--soft)}
+.chap button span{color:var(--muted);min-width:2.6em;font-variant-numeric:tabular-nums}
+.chap button[aria-current]{background:var(--soft);font-weight:600}
+.words{margin-top:34px}.words summary{font-size:18px}.words p{max-width:680px;margin:0 0 14px}
+.read table{border-collapse:collapse;max-width:680px;width:100%;font-size:17px}
+.read th,.read td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.read th{font-weight:500;color:var(--muted);font-size:16px}
+.read td.code{font:500 16px var(--mono);white-space:nowrap}
+.read h3{font-size:24px;margin-top:26px}.read h3:first-child{margin-top:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pair .shot{width:auto;padding:18px;margin:0}
+.pair h4{margin:0 0 12px;font:600 18px var(--title)}.pair h4::before{content:"✓ ";color:var(--go)}.pair .no h4::before{content:"✕ ";color:#c5221f}
+.pair figcaption{color:var(--ink)}
+.quiz{display:grid;gap:36px;max-width:720px}
+.quiz fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.quiz legend{font:600 20px/1.35 var(--title);padding:0;margin-bottom:14px}
+.quiz .ans{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer}
+.quiz .ans:hover:not(:disabled){border-color:var(--go)}
+.quiz .ans.yes{border-color:var(--go);background:var(--soft);font-weight:600}.quiz .ans.no{border-color:#c5221f;background:#fdf1f0}
+.quiz .ans:disabled{color:var(--ink);cursor:default}
+.quiz .why{padding:2px 4px;min-height:1.5em}
+.quiz .btn{justify-self:start}
+.own{display:grid;gap:22px;max-width:720px}
+.own .btn{justify-self:start}.own label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.own input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--go);flex:none}
+.own .sheetcard{background:var(--soft);border-radius:14px;padding:20px 22px;display:grid;gap:14px}
+
+/* тренажер */
+.pr{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2fr);gap:20px 32px;align-items:start}
+.sheet{background:#fff;color:#202124;border:1px solid #aebbb2;border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.tools{display:flex;flex-wrap:wrap;gap:7px;padding:10px;background:#f3f6f4;border-bottom:1px solid #dfe5e1}
+.tool{font:500 15px var(--body);min-height:40px;min-width:40px;padding:6px 12px;border:1px solid #bcc7c0;background:#fff;color:#202124;cursor:pointer;border-radius:7px}
+.tool:hover:not(:disabled){background:#eef3fd}
+.tool[aria-pressed="true"]{background:#d3e3fd;border-color:#1a66d6}
+.tool:disabled{color:#76817a;cursor:default}
+.tool i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;border:1px solid #76817a}
+.fbar{display:flex;border-bottom:1px solid #dfe5e1;height:42px}
+.fbar b{flex:0 0 60px;display:grid;place-items:center;border-right:1px solid #dfe5e1;color:#56645b;font:500 14px var(--mono)}
+.fbar input{flex:1;min-width:0;border:0;border-radius:0;background:transparent;color:#202124;font:16px var(--mono);padding:0 10px;user-select:text;-webkit-user-select:text}
+.fbar input:focus{outline:2px solid #1a66d6;outline-offset:-2px}
+.scroll{max-height:346px;overflow:auto}
+.scroll:focus-visible{outline-offset:-3px}
+.pr table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font:15px Arial,sans-serif;touch-action:manipulation}
+.pr th,.pr td{border:0 solid #dfe5e1;border-width:0 1px 1px 0;height:38px;padding:0;background:#fff}
+.pr td{padding:0 8px;cursor:cell;overflow:hidden;white-space:nowrap}
+.pr th{background:#f3f6f4;font-weight:400}
+.pr th:first-child{width:34px}
+.pr th button{width:100%;height:100%;min-height:26px;border:0;background:none;color:#56645b;font:13px Arial,sans-serif;cursor:pointer;padding:0}
+.pr thead th{height:28px;position:sticky;top:0;z-index:3}
+.pr th.on{background:#d3e3fd}.pr th.on button{color:#0b3b91;font-weight:700}
+.pr td.b{font-weight:700}
+.pr td.bad{color:#c5221f}
+.pr td.sel{box-shadow:inset 0 0 0 99px rgba(26,102,214,.16)}
+.pr td.cur{outline:2px solid #1a66d6;outline-offset:-2px}
+.pr .frozen tr:first-child>*{position:sticky;top:28px;z-index:2;border-bottom:3px solid #8f9b94}
+.pr .total td{border-top:2px solid #aebbb2}
+/* «Покажи, де це» */
+.spot,.pr td.spot{outline:4px solid var(--spot)!important;outline-offset:-4px;animation:spot 1s ease-in-out 3}
+.tool.spot,.fbar.spot{outline-offset:0}
+@keyframes spot{50%{outline-color:#ff8a00}}
+@media (prefers-reduced-motion:reduce){.spot,.pr td.spot{animation:none}.demo .mini span{transition:none}}
+.pr h3{margin-bottom:12px}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:t}
+.tasks li{counter-increment:t;display:grid;grid-template-columns:28px 1fr;gap:11px;padding:9px 10px;border-radius:10px;color:var(--muted);font-size:17px;line-height:1.4}
+.tasks li::before{content:counter(t);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font:600 14px var(--body)}
+.tasks li.now{background:var(--soft);color:var(--ink);font-weight:500}
+.tasks li.now::before{border-color:var(--go);color:var(--go)}
+.tasks li.done::before{content:"✓";background:var(--go);border-color:var(--go);color:#fff}
+.msg{margin:12px 0 4px;padding:0 10px;font-size:17px;line-height:1.45}
+.msg:empty{display:none}
+.msg.win{font-weight:600;padding:14px 16px;background:var(--soft);border-radius:10px;margin-bottom:14px}
+.acts{display:flex;flex-wrap:wrap;gap:0 20px;padding:0 10px}
+
+.real{display:grid;gap:26px;max-width:680px;margin-top:22px}
+.real ol{margin:0;padding-left:1.4em;display:grid;gap:12px}
+.real .btn{justify-self:start}
+footer{border-top:1px solid var(--line);padding:18px 28px;color:var(--muted);font-size:15px}
+
+@media (max-width:1080px){.full>div{display:contents}.full #who{order:-3;margin-bottom:-18px}.full blockquote{order:-2;margin:0}.full video{order:-1}.full .btn{justify-self:start}.full .chap{margin:0}.pr{grid-template-columns:minmax(0,1fr)}.watch{grid-template-columns:minmax(0,1fr)}.watch blockquote{margin-bottom:0}}
+@media (max-width:820px){
+  body{font-size:17px}
+  .top{padding:10px 18px}.home{padding-inline:18px}
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .course{grid-template-columns:minmax(0,1fr)}.side{display:none}
+  .main{padding:22px 18px 56px}
+  .watch video,.full video{min-height:0;max-height:none}
+  .steps.five button b{display:none}.steps.five li:has([aria-current]){flex:3}.steps.five button[aria-current] b{display:inline}
+  .pair{grid-template-columns:minmax(0,1fr)}.shot{padding:26px 30px 20px}
+  .home h2{margin-top:48px}
+}
+@media (max-width:480px){.main{padding-inline:12px}.steps button{font-size:15px;gap:7px}.pr table{font-size:13px}.pr td{padding:0 3px}.pr th:first-child{width:24px}.pr th[data-col=D]{width:26%}.list .row{gap:10px;padding-inline:0}}
+</style>
+</head>
+<body>
+<header class="top"><button type="button" id="logo">Полюбити таблиці</button><button type="button" class="link" id="menu">Усі уроки</button></header>
+
+<!-- Головна -->
+<div class="home" id="home">
+  <div class="intro">
+    <div>
+      <h1>Полюбити таблиці</h1>
+      <p>Курс із Google Таблиць для тих, хто їх побоюється. В уроці ти дивишся, читаєш і одразу пробуєш.</p>
+      <button class="btn" id="start" type="button"></button>
+    </div>
+    <div class="demo">
+      <div class="mini" id="mini" aria-hidden="true"></div>
+      <button id="tidy" type="button"></button>
+    </div>
+  </div>
+  <h2>Модуль 1. Таблиця, яку приємно відкрити</h2>
+  <ul class="list" id="lessons"></ul>
+  <details><summary>Що буде далі: ще сім модулів і бонус</summary><ul class="list" id="plan"></ul></details>
+</div>
+
+<!-- Урок -->
+<div class="course" id="course" hidden>
+  <nav class="side" aria-label="Уроки модуля"><p>Модуль 1. Таблиця, яку приємно відкрити</p><div id="tabs"></div></nav>
+  <main class="main">
+    <div id="lesson">
+      <p class="where" id="where"></p>
+      <h1 id="title"></h1>
+      <ol class="steps" id="steps"></ol>
+
+      <section class="watch" id="s0">
+        <div><p class="muted" id="who"></p><blockquote id="story"></blockquote><div class="chap" id="chap" role="group" aria-label="Розділи відео"></div><button class="btn" type="button" data-go="1">Далі: прочитати</button></div>
+        <video id="video" controls muted playsinline preload="metadata"></video>
+      </section>
+      <details class="words" id="words"><summary>Текст відео</summary><div id="said"></div></details>
+
+      <section class="read" id="s1" hidden><div class="read" id="text"></div><button class="btn" type="button" data-go="2">Далі: спробувати</button></section>
+
+      <section class="pr" id="pr" hidden>
+        <div>
+          <h3 id="do"></h3>
+          <ol class="tasks" id="tasks"></ol>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <button class="btn" id="next" type="button" hidden></button>
+          <div class="acts">
+            <button class="link" id="hint" type="button">Покажи, де це</button>
+            <button class="link" id="reset" type="button">Почати спочатку</button>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="tools" id="tools" role="group" aria-label="Панель інструментів"></div>
+          <div class="fbar" id="fbar"><b id="ref">A1</b><input id="bar" aria-label="Рядок формул" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></div>
+          <div class="scroll" id="box" tabindex="0" aria-label="Таблиця. Клітинки перемикаються стрілками, Enter відкриває редагування">
+            <table><thead id="cols"></thead><tbody id="body"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz" id="quiz" hidden></section>
+      <section class="own" id="own" hidden></section>
+    </div>
+
+    <div id="real" hidden>
+      <p class="where">Після шести уроків</p>
+      <h1>Тепер у справжній таблиці</h1>
+      <div class="real">
+        <p>У файлі дев'ять витрат на свято у дворі й повний безлад. Зроби з ним те саме, що й у тренажері.</p>
+        <a class="btn" id="copy" target="_blank" rel="noopener" hidden>Скопіювати собі</a>
+        <p class="tip" id="soon" hidden>Таблиця для практики з'явиться тут найближчим часом.</p>
+        <ol>
+          <li>Натисни «Скопіювати собі». Відкриється Google, можливо, попросить увійти в акаунт.</li>
+          <li>Погодься створити копію. Вона збережеться на твоєму Диску, і бачитимеш її тільки ти.</li>
+          <li>Наведи лад на аркуші «Свято».</li>
+          <li>Відкрий аркуш «Перевірка». Дати й суми він перевірить сам, а оформлення познач галочками.</li>
+        </ol>
+        <p class="muted">Оригінал не зіпсується. Захочеш почати спочатку, просто зроби ще одну копію.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<footer>Неофіційний навчальний проєкт, не пов'язаний із Google. Прогрес зберігається лише в цьому браузері.</footer>
+
+<script src="video/urok_1.js"></script>
+<script>
+(() => {
+  // ── Налаштування ──
+  const CLUB_URL = '../';          // адреса Клубу крапки з комою, нагороди за пройдений курс
+  const PRACTICE_SHEET = 'https://docs.google.com/spreadsheets/d/1RsjXf7leIJhMuLxwHEl--ud55vwd00qtOzuqGH4F31k/edit';       // посилання на Google Таблицю для практики (доступ за посиланням: читач)
+  const SAVE = 'kurs-modul-1';     // під цією назвою браузер пам'ятає прогрес
+
+  // Програма. Коли модуль буде готовий, постав ready: true
+  const MODULES = [
+    {t: 'Таблиця, яку приємно відкрити', d: 'шапка, вирівнювання, дати, суми, кольори', ready: true},
+    {t: 'Перші формули', d: 'сума, середнє, знак $ і повідомлення про помилки'},
+    {t: 'Чисті дані', d: 'зайві пробіли, дублікати, спадні списки'},
+    {t: 'Таблиця думає сама', d: 'умови, підрахунки, строки, підсвічування'},
+    {t: 'Знайти й підтягнути', d: 'пошук даних в іншому аркуші чи файлі'},
+    {t: 'Живі списки', d: 'вибірки й підсумки, які оновлюються самі'},
+    {t: 'Показати керівнику', d: 'зведені таблиці та діаграми'},
+    {t: 'Разом і безпечно', d: 'доступи, захист, історія версій, поміч ШІ'}
+  ];
+
+  // ── Уроки. Кожен: історія, відео, текст і таблиця для практики ──
+  // rows — таблиця; tools — кнопки панелі; tasks — [завдання, підказка]; start — початкове оформлення;
+  // spots — що підсвітити для кожного завдання: клітинка, стовпець, рядок або кнопка панелі;
+  // check(t) — що вже зроблено; note(t) — репліка, коли зроблено не те; win — фраза наприкінці.
+  const MIX = ['left', 'center', 'right'];
+  const tidy = id => ({a: 'AD'.includes(id[0]) ? 'left' : 'right'});
+  // Урок з полем full має п'ять кроків, решта поки три
+  const LESSONS = [
+    // Повний урок: п'ять кроків. read = конспект, more = друга задача без підказок, quiz = запитання, own = завдання для своєї таблиці
+    {tab: 'Жива таблиця', about: 'підсумок, який рахує себе сам', full: true,
+      spots: [['C7', '#fbar'], ['C7'], ['C2']],
+      video: 'urok_1', alt: 'Урок у справжніх Google Таблицях: адреса клітинки, рядок формул, SUM і найчастіша помилка',
+      who: 'Аня планує виїзд команди', story: '«У таблиці разом 17 700, а керівник нарахував 20 900. І показувати її вже завтра».',
+      title: 'Таблиця рахує замість тебе',
+      read: [
+        ['h', 'Адреса клітинки'],
+        ['p', 'Кожна клітинка має адресу: літера стовпця і номер рядка. Сума за автобус стоїть у стовпці C, у рядку 2, отже її адреса C2.'],
+        ['shot', {img: 'u1_adresa', size: [1058, 492], show: 640, alt: 'Таблиця Ані, вибрано клітинку C2. Позначено літеру C, номер рядка 2 і поле з адресою.', marks: [[744, 73, 313, 60, 1, 't'], [2, 186, 116, 52, 2], [8, 5, 232, 62, 3]]}],
+        ['names', ['Літера стовпця: C.', 'Номер рядка: 2.', 'Поле адреси. Не знаєш, де ти зараз? Подивися сюди.']],
+        ['h', 'Що буває всередині'],
+        ['table', ['У клітинці', 'Приклад', 'Що з цим робить таблиця'], [['Текст', 'Автобус', 'просто показує'], ['Число', '8400', 'може додавати, порівнювати, сортувати'], ['Формула', '=SUM(C2:C6)', 'рахує сама і показує результат']]],
+        ['p', 'Клітинка показує результат, тому число й формула на вигляд однакові. Що насправді всередині, видно в рядку формул над таблицею.'],
+        ['pair', {img: 'u1_chyslo', size: [1056, 228], alt: 'У рядку формул число 17700', marks: [[290, 6, 330, 60]], bad: true, head: 'Не так', note: 'У підсумку число з калькулятора. Витрати додалися, а воно лишилося старим.'}, {img: 'u1_formula', size: [1056, 228], alt: 'У рядку формул =SUM(C2:C6)', marks: [[290, 6, 330, 60]], head: 'Так', note: 'У підсумку формула. Вона рахує всі п\'ять витрат і перерахує, коли щось зміниться.'}],
+        ['h', 'Як читати формули'],
+        ['p', 'Формула завжди починається зі знака «=». Далі адреси і те, що з ними зробити.'],
+        ['table', ['Формула', 'Що означає'], [['=C2+C3', 'додай C2 і C3'], ['=C2-C3', 'відніми C3 від C2'], ['=C2*3', 'помнож C2 на 3'], ['=C2/4', 'поділи C2 на 4'], ['=SUM(C2:C6)', 'додай усе від C2 до C6 включно']], 'code'],
+        ['h', 'Три помилки, з якими стикаються всі'],
+        ['err', 'Видно саму формулу, а не число'],
+        ['shot', {img: 'u1_tekst', size: [1056, 176], show: 560, alt: 'У клітинці видно напис SUM(C2:C6) замість числа', marks: [[290, 6, 330, 60]]}],
+        ['p', 'Забули знак «=» на початку. Без нього таблиця бачить звичайний текст.'],
+        ['err', '#NAME?, хоча формула здається правильною'],
+        ['shot', {img: 'u1_name', size: [1056, 176], show: 560, alt: 'У клітинці помилка #NAME?', marks: [[744, 124, 311, 50]]}],
+        ['p', 'Літера C набрана українською. На вигляд вона така сама, але для таблиці це різні літери. Перемкни клавіатуру на англійську й набери ще раз.'],
+        ['err', '#REF! у підсумку'],
+        ['shot', {img: 'u1_ref', size: [1056, 176], show: 560, alt: 'У клітинці помилка #REF!, у рядку формул =SUM(C2:C7)', marks: [[290, 6, 330, 60]]}],
+        ['p', 'Формула стоїть у C7 і додає C2:C7, тобто й саму себе. Діапазон має закінчуватися рядком вище: C2:C6.'],
+        ['tip', 'Ctrl+Z повертає крок назад і тут, і в справжніх Таблицях. Тому пробувати не страшно.']],
+      doit: 'Виправ таблицю Ані', tools: [], cols: 'ABC', head: true, total: 7,
+      rows: [['Витрата', 'Хто', 'Сума'], ['Автобус', 'Марко', '8400'], ['Обід', 'Софія', '6200'], ['Намети', 'Ілля', '3100'], ['Екскурсія', 'Аня', '2300'], ['Вода', 'Денис', '900'], ['Разом', '', '17700']],
+      start: id => ({a: id[0] === 'C' ? 'right' : 'left'}),
+      tasks: [['Клікни на підсумок і глянь, що в рядку формул.', 'Підсумок у клітинці C7. Рядок формул — біле поле над таблицею.'],
+        ['Заміни число формулою, яка додає всі п\'ять витрат.', 'Клікни на C7, набери =SUM(C2:C6) і натисни Enter. Літери мають бути англійські.'],
+        ['Автобус подешевшав: тепер 7400.', 'Клікни на C2, набери 7400 і натисни Enter.']],
+      check: t => { const f = t.raw('C7').startsWith('='), y = f && t.val('C7') === ['C2', 'C3', 'C4', 'C5', 'C6'].reduce((s, id) => s + t.val(id), 0); return [t.one === 'C7' || t.edited('C7'), y, y && t.val('C2') === 7400]; },
+      note: t => { const v = t.val('C7'), r = t.raw('C7'); return !t.edited('C7') ? (t.one === 'C7' ? 'Бачиш? Тут просто число, таблиця нічого не рахувала.' : '')
+        : /^\s*sum/i.test(r) ? 'Майже. Бракує знака «=» на початку.' : !r.startsWith('=') ? 'Це знову просто число. Почни зі знака «=».'
+        : v.bad === '#REF!' ? 'Формула додає сама себе. Останньою в дужках має бути C6.' : v.bad ? 'Щось у формулі зайве або пропущене. Звір: =SUM(C2:C6)' : v === 20900 || v === 19900 ? '' : 'Формула працює, але додає не всі витрати. Перша в C2, остання в C6.'; },
+      win: 'Підсумок 19 900, і він правильний. Зміниться будь-яка ціна, таблиця перерахує сама.',
+      more: {doit: 'Тепер без підказок: смаколики для офісу', cols: 'AB', total: 8, spots: [['B8'], ['B5'], ['B10']],
+        rows: [['Покупка', 'Сума'], ['Кава', '420'], ['Чай', '180'], ['Молоко', '95'], ['Печиво', '310'], ['Фрукти', '540'], ['Вода', '260'], ['Разом', '1005'], ['Бюджет', '2500'], ['Лишилося', '']],
+        start: id => ({a: id[0] === 'B' ? 'right' : 'left'}),
+        tasks: [['Підсумок рахує всі покупки.', 'У B8 стоїть число. Покупки лежать у клітинках від B2 до B7.'], ['Печиво подорожчало до 350.', 'Ціна печива в B5.'], ['Таблиця сама рахує, скільки грошей лишилося.', 'У B10 від бюджету віднімаємо підсумок. Бюджет у B9, підсумок у B8.']],
+        check: t => { const f = t.raw('B8').startsWith('='), y = f && t.val('B8') === ['B2', 'B3', 'B4', 'B5', 'B6', 'B7'].reduce((s, id) => s + t.val(id), 0), r = t.raw('B10'); return [y, t.val('B5') === 350, y && r.startsWith('=') && /B8|SUM/i.test(r) && /B9/i.test(r) && t.val('B10') === t.val('B9') - t.val('B8')]; },
+        note: t => { const v = t.val('B8'), r = t.raw('B10'), x = t.val('B10'); return t.edited('B8') && !t.raw('B8').startsWith('=') ? 'У підсумку знову не формула.' : v.bad === '#REF!' ? 'Підсумок додає сам себе. Перевір, де закінчується діапазон.' : v.bad ? 'У підсумку помилка. Перевір дужки, двокрапку й літери.' : t.edited('B8') && v < 1805 ? 'До підсумку потрапили не всі покупки.' : v > 2500 ? 'У підсумок потрапило зайве: бюджет додавати не треба.'
+          : r && !r.startsWith('=') ? 'Тут теж потрібна формула, щоб залишок оновлювався сам.' : x.bad ? 'У залишку помилка. Перевір адреси.' : typeof x === 'number' && x < 0 ? 'Вийшло з мінусом: поміняй адреси місцями.' : ''; },
+        win: 'Лишилося 655 грн, і це порахувала таблиця. Саме так роблять бюджети.'},
+      quiz: [
+        {q: 'Ціна змінилася, а підсумок ні. Ти клікаєш на нього і в рядку формул бачиш 45300. Що сталося?', a: [
+          ['Таблиця зависла, треба оновити сторінку', 'Ні. У рядку формул видно те, що лежить у клітинці. Там число, і після оновлення сторінки воно буде таким самим.'],
+          ['У підсумку лежить число, а не формула', 'Так. Хтось вписав результат руками. Заміни його на =SUM(…), і він оновлюватиметься сам.', 1],
+          ['Нову ціну вписали не в той стовпець', 'Таке буває, але тоді в рядку формул усе одно була б формула. А тут число.']]},
+        {q: 'Витрати стоять у клітинках від D2 до D30. Підсумок має бути в D31. Що впишеш?', a: [
+          ['=SUM(D2:D31)', 'Ні. Формула стоїть у D31 і додаватиме саму себе. Вийде #REF!.'],
+          ['=D2+D30', 'Ні. Так додадуться лише дві клітинки, перша й остання.'],
+          ['=SUM(D2:D30)', 'Так. Двокрапка означає «від D2 до D30 включно».', 1]]},
+        {q: 'Набираєш =SUM(C2:C6), усе ніби правильно, а в клітинці #NAME?. Що перевіриш спочатку?', a: [
+          ['Чи не набрана літера C українською', 'Так. На вигляд вона така сама, але таблиця її не впізнає. Перемкни клавіатуру й набери ще раз.', 1],
+          ['Чи правильні суми в стовпці', 'Ні. Через неправильні суми вийшов би інший підсумок, а не #NAME?.'],
+          ['Чи не забагато витрат', 'Ні. SUM додасть і п\'ять клітинок, і п\'ять тисяч.']]}],
+      own: ['Відкрий таблицю, з якою працюєш. Щоб не хвилюватися, зроби копію: Файл → Створити копію.', 'Знайди в ній підсумок і клікни на нього. Що в рядку формул?', 'Якщо число, заміни його формулою =SUM(…) зі своїми адресами.', 'Зміни одну суму й подивися на підсумок. Потім поверни все через Ctrl+Z.']},
+
+    {tab: 'Шапка', about: 'назви стовпців, які видно завжди',
+      spots: [['row1', 'bold'], ['row1', 'head'], ['freeze'], ['#box']],
+      video: 'shapka', alt: 'Перший рядок роблять жирним і синім, закріплюють, і він лишається на місці під час прокрутки',
+      who: 'Аня розсаджує людей', story: '«Угорі я ще пам\'ятаю, де що. А внизу бачу двійку й гадаю: це автобус чи намет?»',
+      title: 'Шапка, яку видно завжди',
+      why: 'Шапка — це перший рядок із назвами стовпців. Вона має відрізнятися від даних і лишатися на екрані, скільки не гортай.',
+      steps: ['Клікни на номер 1 ліворуч: виділиться весь рядок.', 'Ctrl+B робить текст жирним. Далі на панелі вибери білий колір тексту (літера A) і синю заливку (відерце).', 'Вигляд → Закріпити → 1 рядок.'],
+      shots: [{ after: 2, img: 'shapka', size: [918, 318], alt: 'Виділено перший рядок, на панелі позначено жирний шрифт, колір тексту й заливку, у палітрі синій колір.', note: 'Немає такого синього в палітрі? Натисни плюс під нею і впиши #1A56A0.', marks: [[1, 85, 511, 18, 1, 'r'], [597, 5, 25, 25, 2, 't'], [679, 5, 25, 25], [713, 5, 25, 25], [739, 289, 21, 21]] }, { after: 3, img: 'zakripyty', size: [650, 300], alt: 'Відкрите меню Вигляд, пункт Закріпити, у ньому 1 рядок.', marks: [[147, 1, 49, 20], [149, 53, 263, 26], [416, 87, 214, 24, 3, 'r']] }],
+      tip: 'Синій спокійний і добре тримає білий текст. Є фірмовий колір компанії? Бери його, аби назви легко читалися.',
+      doit: 'Зроби Ані шапку', tools: ['bold', 'head', 'none', 'freeze'], cols: 'ABC',
+      rows: [['Хто', 'Автобус', 'Намет'], ...['Марта', 'Ілля', 'Софія', 'Денис', 'Ніка', 'Остап', 'Рома', 'Ліда', 'Юра', 'Зоя', 'Тарас', 'Олена', 'Макс', 'Віка'].map((n, i) => [n, String(1 + i % 2), String(1 + i * 3 % 5)])],
+      start: id => ({a: id[0] === 'A' ? 'left' : 'right'}),
+      tasks: [['Зроби перший рядок жирним.', 'Клікни на номер 1 ліворуч від «Хто», тоді на «B» над таблицею.'],
+        ['Дай шапці синій колір.', 'Виділи перший рядок і натисни «Синя».'],
+        ['Закріпи шапку.', 'Натисни «Закріпити рядок 1».'],
+        ['Прокрути таблицю до Віки.', 'Гортай саму таблицю вниз, до останнього рядка.']],
+      check: t => [t.only('b', true), t.only('f', 'head'), t.frozen, t.frozen && t.bottom],
+      note: t => t.rest(1).some(id => t.fmt(id).b || t.fmt(id).f) ? 'Виділено зайве. Якщо помітне все, шапки знову не видно. Залиш оформлення тільки в рядку 1.'
+        : ['b', 'f'].some(k => { const n = t.row(1).filter(id => t.fmt(id)[k]).length; return n && n < 3; }) ? 'Це лише частина шапки. Клікни на номер 1, і візьмеш увесь рядок.' : '',
+      win: 'Віка їде автобусом 2 і спить у наметі 5. І гадати не довелося.'},
+
+    {tab: 'Рівні краї', about: 'текст ліворуч, числа праворуч',
+      spots: [['colB', 'colC', 'right'], ['colA', 'colD', 'left'], ['colC']],
+      video: 'rivno', alt: 'Числа вирівнюють праворуч, текст ліворуч, і найбільша сума стає помітною',
+      who: 'Марко звіряє план і факт', story: '«Числа стрибають туди-сюди. Не можу зрозуміти, на що пішло найбільше».',
+      title: 'Текст ліворуч, числа праворуч',
+      why: 'Коли числа стоять праворуч, одиниці опиняються під одиницями, тисячі під тисячами. Довше число одразу впадає в око, і порівнювати легко.',
+      steps: ['Клікни на літеру стовпця, щоб виділити його разом із шапкою.', 'Натисни значок вирівнювання й вибери праворуч. Або з клавіатури: Ctrl+Shift+R — праворуч, Ctrl+Shift+L — ліворуч.', 'Перевір шапку: вона стоїть з того самого боку, що й дані під нею.'],
+      shots: [{ after: 3, img: 'vyrivniannia', size: [912, 275], alt: 'Виділено стовпець C, на панелі відкрито вибір вирівнювання, позначено кнопку праворуч.', marks: [[274, 66, 117, 18, 1, 't'], [868, 37, 25, 25, 2, 'd'], [274, 86, 117, 17, 3, 'r']] }],
+      tip: 'Не об\'єднуй клітинки там, де рахують формули чи працює сортування: таблицю стає дуже легко зламати.',
+      doit: 'Вирівняй таблицю Марка', tools: ['left', 'center', 'right'], cols: 'ABCD', head: true, frozen: true,
+      rows: [['Витрата', 'План', 'Факт', 'Платить'], ['Автобус', '8400', '7400', 'Марко'], ['Обід', '6200', '6850', 'Аня'], ['Намети', '3100', '2980', 'Марко'], ['Екскурсія', '2300', '2300', 'Аня'], ['Вода', '900', '1040', 'Ілля'], ['Футболки', '9600', '11200', 'Ілля']],
+      start: (id, c, r) => ({a: MIX[(r * 2 + c) % 3]}),
+      tasks: [['Притисни числа праворуч.', 'Числа у стовпцях B і C. Клікни на літеру B, тоді «Праворуч». Те саме з C.'],
+        ['Притисни текст ліворуч.', 'Текст у стовпцях A і D. Клікни на літеру A, тоді «Ліворуч». Те саме з D.'],
+        ['Клікни на найбільшу суму у стовпці «Факт».', 'Шукай найдовше число. Воно виступає ліворуч далі за інші.']],
+      check: t => { const n = t.al('B', 'right') && t.al('C', 'right'), x = t.al('A', 'left') && t.al('D', 'left'); return [n, x, n && x && t.one === 'C7']; },
+      note: t => {
+        const want = {A: 'left', B: 'right', C: 'right', D: 'left'}, c = Object.keys(want).find(c => t.fmt(c + 1).a !== want[c] && t.col(c).slice(1).every(id => t.fmt(id).a === want[c]));
+        return c ? `Шапка стовпця ${c} лишилася збоку. Клікни на літеру ${c}, тоді візьмеш і її.`
+          : t.al('B', 'right') && t.al('C', 'right') && t.al('A', 'left') && t.al('D', 'left') && /^C[2-6]$/.test(t.one) ? 'Є більша. Подивись, яке число найдовше.' : '';
+      },
+      win: 'Футболки: 11 200 замість 9 600. Марко шукав це пів години, а тепер видно одразу.'},
+
+    {tab: 'Дати й суми', about: 'чому таблиця іноді не бачить гроші',
+      spots: [['C3', 'C5'], ['C1'], ['B5'], ['colB', 'date', 'colC', 'num']],
+      video: 'chysla', alt: 'Із сум прибирають слово «грн», і підсумок стає правильним',
+      who: 'Ніна закриває витрати', story: '«За чеками вийшло 29 470, а таблиця каже 21 580. Куди поділися 7 890 гривень?»',
+      title: 'Число має бути числом',
+      why: 'Для нас «1040грн» — це сума. Для таблиці це слово, а слова вона не додає і навіть не попереджає про це. Так само з датою: «у п\'ятницю» не відсортуєш.',
+      steps: ['Залиш у клітинці тільки цифри. «Грн» напиши один раз, у шапці стовпця.', 'Дату вводь повністю: 12.06.2026.', 'Виділи стовпець і вибери один формат: Формат → Число. Для сум «Числовий», для дат «Дата».'],
+      shots: [{ after: 2, img: 'adresa', size: [512, 239], alt: 'У стовпці сум клітинка 2 500 грн, у стовпці дат клітинка у суботу: для таблиці це слова.', note: 'Обидві клітинки для таблиці слова: «2 500 грн» вона не додасть, а «у суботу» не відсортує.', marks: [[274, 84, 117, 17, 1], [156, 101, 117, 17, 2, 'r']] }, { after: 3, img: 'format', size: [812, 466], alt: 'Відкрите меню Формат, пункт Число, позначено формати Числовий і Дата.', note: 'Зайві копійки прибирає кнопка .0 зі стрілкою ліворуч на панелі.', marks: [[270, 1, 50, 20], [266, 67, 264, 26, 3], [534, 141, 268, 26], [534, 356, 268, 26]] }],
+      tip: 'Швидка перевірка: якщо не чіпати вирівнювання, справжні числа й дати самі стають праворуч, а текст ліворуч.',
+      doit: 'Знайди загублені гроші', tools: ['date', 'num', 'plain'], cols: 'ABC', head: true, frozen: true, total: 7,
+      rows: [['Витрата', 'Дата', 'Сума'], ['Автобус', '5.6.2026', '7400'], ['Обід', '9.6.2026', '6850 грн'], ['Намети', '2.6.2026', '2980'], ['Вода', 'у п\'ятницю', '1040грн'], ['Футболки', '8.6.2026', '11200'], ['Разом', '', '=SUM(C2:C6)']],
+      tasks: [['Виправ дві суми, яких формула не бачить.', 'Вони стоять ліворуч: C3 і C5. Набери 6850 та 1040, без «грн».'],
+        ['Познач у шапці, що це гривні.', 'Клікни на C1 і напиши: Сума, грн'],
+        ['Замість «у п\'ятницю» постав 12.06.2026.', 'Клікни на B5, набери 12.06.2026 і натисни Enter.'],
+        ['Дай датам один формат, а сумам інший.', 'Клікни на літеру B, тоді «Дата». Потім на літеру C, тоді «1 000».']],
+      check: t => [t.val('C3') === 6850 && t.val('C5') === 1040 && t.raw('C7').startsWith('=') && t.val('C7') === 29470, /грн|₴|гривн/i.test(t.raw('C1')), t.day('B5') === '12.06.2026',
+        t.col('B').slice(1, 6).every(id => t.fmt(id).n === 'date') && t.col('C').slice(1).every(id => t.fmt(id).n === 'num')],
+      note: t => !t.raw('C7').startsWith('=') ? 'Підсумок має рахувати формула. Натисни «Скасувати», щоб її повернути.'
+        : ['C3', 'C5'].some(id => t.edited(id) && typeof t.val(id) !== 'number') ? 'Це досі текст, бо стоїть ліворуч. Залиш тільки цифри.'
+        : t.edited('B5') && !t.day('B5') ? 'Таблиця не впізнала тут дату. Спробуй так: 12.06.2026'
+        : ['C2', 'C3', 'C4', 'C5', 'C6'].some(id => t.fmt(id).n === 'date') ? 'Гроші стали датами! Нічого страшного: вибери стовпець C і натисни «1 000».' : '',
+      win: '29 470, точно як у чеках. Гроші нікуди не зникали: таблиця просто їх не бачила.'},
+
+    {tab: 'Кольори', about: 'як показати важливе й не втомити очі',
+      spots: [['all', 'none'], ['row1', 'head'], ['colD', 'alert']],
+      video: 'kolir', alt: 'З таблиці прибирають строкату заливку, лишають синю шапку й один червоний рядок',
+      who: 'Софія отримала звіт', story: '«Тут жовте, рожеве, зелене… Що з цього термінове?»',
+      title: 'Колір щось означає',
+      why: 'Око шукає те, що відрізняється. Якщо зафарбовано все, не виділяється нічого. Тому один колір лишаємо шапці, а другий тільки для того, що потребує уваги.',
+      shots: [{ after: 1, img: 'zalyvka', size: [918, 318], alt: 'Виділено всю таблицю кліком на кут, на панелі відкрито палітру заливки, позначено Скинути.', marks: [[1, 66, 36, 18, 1], [713, 5, 25, 25], [720, 38, 190, 26]] }],
+      steps: ['Клікни на кут ліворуч від літери A: виділиться все. Потім натисни відерце з фарбою і «Скинути».', 'Шапці дай один спокійний колір.', 'Приглушеним кольором познач лише важливе.'],
+      tip: 'Довга таблиця, і око губить рядок? Підійде блідо-сіре чергування рядків, #F5F5F5. Воно допомагає читати й не кричить.',
+      doit: 'Прибери шум із таблиці Софії', tools: ['none', 'head', 'alert'], cols: 'ABCD', frozen: true,
+      rows: [['Витрата', 'Строк', 'Сума, грн', 'Статус'], ['Автобус', '05.06.2026', '7400', 'Оплачено'], ['Обід', '09.06.2026', '6850', 'Оплачено'], ['Намети', '02.06.2026', '2980', 'Прострочено'], ['Екскурсія', '10.06.2026', '2300', 'Очікує'], ['Вода', '11.06.2026', '1040', 'Очікує'], ['Футболки', '08.06.2026', '11200', 'Оплачено']],
+      start: (id, c, r) => ({b: r === 1, f: 'r' + (r * 5 + c * 2 + r % 3) % 6, n: id[0] === 'B' ? 'date' : id[0] === 'C' ? 'num' : '', ...tidy(id)}),
+      tasks: [['Прибери строкату заливку.', 'Клікни на порожній кут ліворуч від літери A: виділиться все. Тоді «Без заливки».'],
+        ['Зроби шапку синьою.', 'Клікни на номер 1, тоді «Синя».'],
+        ['Познач світло-червоним рядок, який горить.', 'Знайди статус «Прострочено», клікни на номер цього рядка, тоді «Світло-червона».']],
+      check: t => { const f = id => t.fmt(id).f || ''; return [t.rest(1).every(id => !f(id).startsWith('r')) && t.row(1).every(id => !f(id).startsWith('r')), t.row(1).every(id => f(id) === 'head') && t.rest(1).every(id => f(id) !== 'head'), t.row(4).every(id => f(id) === 'alert') && t.all.every(id => +id.slice(1) === 4 || f(id) !== 'alert')]; },
+      note: t => {
+        const red = t.all.filter(id => t.fmt(id).f === 'alert'), blue = t.rest(1).some(id => t.fmt(id).f === 'head');
+        return blue ? 'Синій лишаємо тільки шапці. З решти рядків його прибери.' : red.some(id => +id.slice(1) !== 4) ? 'Горить лише один рядок. Подивись на стовпець «Статус».' : red.length && red.length < 4 ? 'Познач увесь рядок: клікни на його номер ліворуч.' : '';
+      },
+      win: 'Намети! Їх мали оплатити ще 2 червня. Тепер це видно за секунду.'},
+
+    {tab: 'Сам на сам', about: 'врятуй таблицю без покрокових інструкцій',
+      spots: [['C2', 'C5'], ['B4'], ['colB', 'date', 'colC', 'num'], ['C1'], ['colA', 'colD', 'left', 'colB', 'colC', 'right'], ['all', 'none', 'row1', 'bold', 'head', 'freeze']],
+      who: 'Ілля купує подарунки команді', story: '«Скинули оце. Зроби, будь ласка, щоб це можна було показати людям».',
+      title: 'Перед тим як надіслати таблицю',
+      why: 'У завданнях сказано, що має вийти, а як це зробити, вирішуєш ти. Ось на що дивитися в кожній таблиці:',
+      shots: [{ img: 'ohliad', size: [858, 260], alt: 'Охайна таблиця: синя закріплена шапка, текст ліворуч, бліде чергування рядків, жодних порожніх рядків.', note: 'Приклад: шапка синя й закріплена, рядки ледь чергуються, після даних нічого зайвого.', marks: [[38, 20, 753, 31]] }],
+      list: ['шапка помітна й закріплена;', 'текст ліворуч, числа й дати праворуч;', 'у клітинках справжні дати й числа, одиниці винесено в шапку;', 'колір має значення;', 'аркуш має зрозумілу назву, а не «Аркуш1»;', 'зайвих порожніх стовпців немає.'],
+      tip: 'У файлі багато аркушів? На першому напиши, що лежить на кожному з них.',
+      doit: 'Врятуй цю таблицю повністю', tools: ['bold', 'none', 'head', 'freeze', 'left', 'right', 'date', 'num'], cols: 'ABCD', total: 11,
+      rows: [['Подарунок', 'Купити до', 'Сума', 'Кому'], ['Чашка', '5.10.2026', '1350 грн', 'Ілля'], ['Театр', '6.10.2026', '2400', 'Марта'], ['Кактус', 'до п\'ятниці', '320', 'Остап'], ['Плед', '12.10.2026', '2 тис.', 'Софія'], ['Книга', '14.10.2026', '480', 'Денис'], ['Кава', '15.10.2026', '650', 'Ніка'], ['Гра', '19.10.2026', '1290', 'Рома'], ['Рюкзак', '21.10.2026', '1800', 'Ліда'], ['Лампа', '23.10.2026', '2700', 'Юра'], ['Разом', '', '=SUM(C2:C10)', '']],
+      start: (id, c, r) => ({a: MIX[(r * 2 + c) % 3], f: 'r' + (r * 5 + c * 2 + r % 3) % 6}),
+      tasks: [['Підсумок рахує всі дев\'ять подарунків: 12 990.', 'Чашка коштує 1350, плед — 2000. Зараз у C2 і C5 стоїть текст.'],
+        ['Кожна дата справжня. П\'ятниця — це 09.10.2026.', 'Текст замість дати стоїть у B4.'],
+        ['Дати мають формат дати, суми — формат «1 000».', 'Клікни на літеру B, тоді «Дата». Потім на C, тоді «1 000».'],
+        ['У шапці написано, що суми в гривнях.', 'Клікни на C1 і напиши: Сума, грн'],
+        ['Текст ліворуч, дати й суми праворуч.', 'A і D ліворуч, B і C праворуч. Виділяй стовпці за літерами.'],
+        ['Шапка жирна, синя й закріплена, решта без кольору.', 'Спершу виділи все через кут ліворуч від A і натисни «Без заливки». Тоді рядок 1: «B», «Синя», «Закріпити рядок 1».']],
+      check: t => [t.val('C2') === 1350 && t.val('C5') === 2000 && t.raw('C11').startsWith('=') && t.val('C11') === 12990, t.col('B').slice(1, 10).every(id => t.day(id)) && t.day('B4') === '09.10.2026',
+        t.col('B').slice(1, 10).every(id => t.fmt(id).n === 'date') && t.col('C').slice(1).every(id => t.fmt(id).n === 'num'), /грн|₴|гривн/i.test(t.raw('C1')),
+        t.al('A', 'left') && t.al('D', 'left') && t.al('B', 'right') && t.al('C', 'right'), t.row(1).every(id => t.fmt(id).b) && t.only('f', 'head') && t.frozen],
+      note: t => !t.raw('C11').startsWith('=') ? 'Підсумок має рахувати формула. Натисни «Скасувати», щоб її повернути.' : '',
+      win: 'Модуль 1 пройдено! Тепер такі таблиці, як ця, не страшні. Лишилося повторити це у справжній.'}
+  ];
+
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (tag, text, cls) => { const x = document.createElement(tag); if (text !== undefined) x.textContent = String(text).replace(/(\d) (?=\d{3}(\D|$))/g, '$1\u00a0'); if (cls) x.className = cls; return x; };
+
+  // Кнопки панелі: [напис, пояснення, що міняє, на що, колір-зразок]
+  const TOOLS = {
+    bold: ['B', 'Жирний', 'b', true],
+    none: ['Без заливки', 'Прибрати заливку', 'f', '', '#ffffff'],
+    head: ['Синя', 'Синя заливка', 'f', 'head', '#1A56A0'],
+    alert: ['Світло-червона', 'Світло-червона заливка', 'f', 'alert', '#f4cccc'],
+    freeze: ['Закріпити рядок 1', 'Закріпити рядок 1'],
+    left: ['Ліворуч', 'Вирівняти ліворуч', 'a', 'left'],
+    center: ['По центру', 'Вирівняти по центру', 'a', 'center'],
+    right: ['Праворуч', 'Вирівняти праворуч', 'a', 'right'],
+    date: ['Дата', 'Формат дати', 'n', 'date'],
+    num: ['1 000', 'Числовий формат', 'n', 'num'],
+    plain: ['123', 'Без формату', 'n', '']
+  };
+  const FILL = {head: '#1A56A0', alert: '#f4cccc', r0: '#ffe599', r1: '#f4b6b6', r2: '#a9c7ee', r3: '#b5dba3', r4: '#f9cb9c', r5: '#c5b3e6'};
+
+  const parse = id => [id.charCodeAt(0) - 65, +id.slice(1)], name = (c, r) => String.fromCharCode(65 + c) + r;
+  const box = $('box'), body = $('body'), bar = $('bar'), msg = $('msg');
+  let round = 0, right = []; // яка з двох задач зараз і на які запитання вже відповіли правильно
+  let n = 0, spotAt = -1, L, raw, orig, fmt, frozen, bottom, a, b, tds, editing = null, won, past = [];
+
+  // ── Прогрес у браузері ──
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(SAVE)) || []; } catch (e) {}
+  let fresh = false; // нова таблиця: показуємо її з першого рядка
+  let passed = {}; // пройдені кроки повного уроку
+  const isDone = i => done.includes(LESSONS[i].tab);
+  const finished = () => LESSONS.every((_, i) => isDone(i));
+  function remember(){ if (!isDone(n)) done.push(L.tab); try { localStorage.setItem(SAVE, JSON.stringify(done)); } catch (e) {} }
+
+  // ── Значення клітинок і прості формули (SUM, + − * /) ──
+  const rowsN = () => L.rows.length, colsN = () => L.cols.length;
+  const err = c => { throw {code: c}; };
+  const asDate = v => { const m = v.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/); if (!m) return null; const [d, mo, y] = m.slice(1).map(Number), x = new Date(Date.UTC(y, mo - 1, d)); return x.getUTCDate() === d && x.getUTCMonth() === mo - 1 ? x : null; };
+  const serial = d => Math.round(d / 864e5) + 25569, fromSerial = v => new Date((v - 25569) * 864e5);
+  const dmy = d => [d.getUTCDate(), d.getUTCMonth() + 1].map(x => String(x).padStart(2, '0')).join('.') + '.' + d.getUTCFullYear();
+  function val(id, seen = []){
+    const v = raw[id]; if (v === undefined || seen.includes(id)) err('#REF!');
+    if (v.startsWith('=')) return calc(v.slice(1), seen.concat(id));
+    const t = v.trim(), x = t.replace(/(\d)[\s\u00a0](?=\d{3}(\D|$))/g, '$1');
+    return /^-?\d+(,\d+)?$/.test(x) ? +x.replace(',', '.') : asDate(t) || t; // у нашій локалі дробову частину відділяє кома
+  }
+  const num = v => v === '' ? 0 : v instanceof Date ? serial(v) : typeof v === 'number' ? v : err('#VALUE!');
+  function calc(src, seen){
+    const s0 = src.replace(/СУМ/gi, 'SUM'); if (/[А-ЯҐЄІЇа-яґєії]/.test(s0)) err('#NAME?');
+    const k = s0.toUpperCase().match(/[A-Z]+\d+(?::[A-Z]+\d+)?|[A-Z]+|\d+(?:,\d+)?|\S/g) || err('#ERROR!'); let i = 0;
+    const range = s => { const [x, y] = s.split(':').map(parse), o = []; for (let c = Math.min(x[0], y[0]); c <= Math.max(x[0], y[0]); c++) for (let r = Math.min(x[1], y[1]); r <= Math.max(x[1], y[1]); r++) o.push(name(c, r)); return o; };
+    function atom(){
+      const s = k[i++]; if (s === undefined) err('#ERROR!');
+      if (s === '-') return -num(atom());
+      if (s === '(') { const v = sum(); if (k[i++] !== ')') err('#ERROR!'); return v; }
+      if (/^\d/.test(s)) return +s.replace(',', '.');
+      if (/^[A-Z]+\d+$/.test(s)) return val(s, seen);
+      if (!/^[A-Z]+$/.test(s)) err('#ERROR!');
+      if (s !== 'SUM') err('#NAME?'); if (k[i++] !== '(') err('#ERROR!');
+      let total = 0;
+      do {
+        if ((k[i] || '').includes(':')) range(k[i++]).forEach(id => { const v = val(id, seen); if (typeof v !== 'string') total += num(v); });
+        else total += num(sum());
+      } while (k[i] === ';' && ++i);
+      if (k[i++] !== ')') err('#ERROR!'); return total;
+    }
+    function mul(){ let x = atom(); while (k[i] === '*' || k[i] === '/') { const op = k[i++], p = num(x), q = num(atom()); if (op === '/' && !q) err('#DIV/0!'); x = op === '*' ? p * q : p / q; } return x; }
+    function sum(){ let x = mul(); while (k[i] === '+' || k[i] === '-') { const op = k[i++], p = num(x), q = num(mul()); x = op === '+' ? p + q : p - q; } return x; }
+    const v = sum(); if (i < k.length) err('#ERROR!'); return v;
+  }
+  const get = id => { try { return val(id); } catch (e) { return {bad: e.code || '#ERROR!'}; } };
+
+  // ── Виділення і те, що бачать перевірки уроку ──
+  const all = () => Object.keys(raw);
+  const inSel = id => { const [c, r] = parse(id); return c >= Math.min(a[0], b[0]) && c <= Math.max(a[0], b[0]) && r >= Math.min(a[1], b[1]) && r <= Math.max(a[1], b[1]); };
+  const row = r => all().filter(id => +id.slice(1) === r), col = c => all().filter(id => id[0] === c);
+  const one = () => a[0] === b[0] && a[1] === b[1] ? name(...a) : '';
+  const view = () => ({all: all(), frozen, bottom, one: editing ? '' : one(), row, col, rest: r => all().filter(id => +id.slice(1) !== r), fmt: id => fmt[id], raw: id => raw[id], val: get, edited: id => raw[id] !== orig[id],
+    day: id => { const v = get(id); return v instanceof Date ? dmy(v) : ''; }, al: (c, how) => col(c).every(id => fmt[id].a === how),
+    only: (key, v) => all().every(id => +id.slice(1) === 1 ? fmt[id][key] === v : !fmt[id][key])}); // оформлення є тільки в шапці
+
+  // ── Малювання таблиці ──
+  function text(id){
+    const v = get(id), f = fmt[id].n;
+    if (v.bad) return v.bad;
+    if (typeof v === 'string') return v;
+    if (f === 'num') return num(v).toLocaleString('uk-UA', {maximumFractionDigits: 2});
+    if (f === 'date') return dmy(v instanceof Date ? v : fromSerial(v));
+    return v instanceof Date ? raw[id] : String(+v.toFixed(4)).replace('.', ',');
+  }
+  function paint(){
+    all().forEach(id => {
+      const td = tds[id], v = get(id), f = fmt[id];
+      if (id !== editing) td.textContent = text(id);
+      td.className = [f.b && 'b', v.bad && 'bad', !one() && inSel(id) && 'sel', id === name(...a) && 'cur'].filter(Boolean).join(' ');
+      td.style.textAlign = f.a || (v.bad ? 'center' : typeof v === 'string' ? 'left' : 'right');
+      td.style.background = FILL[f.f] || ''; td.style.color = f.f === 'head' ? '#fff' : '';
+    });
+    body.classList.toggle('frozen', frozen);
+    $('pr').querySelectorAll('th[data-col]').forEach(t => t.classList.toggle('on', inSel(t.dataset.col + a[1])));
+    $('pr').querySelectorAll('th[data-row]').forEach(t => t.classList.toggle('on', inSel(name(a[0], +t.dataset.row))));
+    $('ref').textContent = one() || [a, b].map(p => name(...p)).join(':');
+    if (!editing) bar.value = raw[name(...a)];
+    const picked = all().filter(inSel);
+    $('tools').querySelectorAll('[data-t]').forEach(x => { const [, , key, v] = TOOLS[x.dataset.t]; x.setAttribute('aria-pressed', key ? v !== '' && picked.every(id => (fmt[id][key] || '') === v) : frozen); });
+    $('undo').disabled = !past.length;
+  }
+
+  // ── Перевірка завдань ──
+  function judge(){
+    const t = view(), ok = L.check(t), now = ok.findIndex(d => !d);
+    ok.forEach((d, i) => { $('tasks').children[i].classList.toggle('done', !!d); $('tasks').children[i].classList.toggle('now', i === now); });
+    if (now !== spotAt) spotAt = -1; // завдання змінилося, стара підказка вже не потрібна
+    spots();
+    if (won) return;
+    const formulas = all().filter(id => raw[id].startsWith('='));
+    msg.className = 'msg';
+    msg.textContent = formulas.some(id => /[А-ЯҐЄІЇ]\d/i.test(raw[id])) ? 'Схоже, літера стовпця набрана українською. Перемкни клавіатуру на англійську.'
+      : formulas.some(id => raw[id].includes(',') && get(id).bad) ? 'У формулах частини розділяє крапка з комою «;», а не кома.' : L.note(t) || (spotAt >= 0 ? L.tasks[spotAt][1] : '');
+    if (!ok.every(Boolean)) return;
+    won = true; const second = L.more && !round; if (!L.quiz) remember(); else if (!second) passed.pr = true;
+    msg.className = 'msg win'; msg.textContent = L.win;
+    $('next').textContent = second ? 'Ще одна задача, вже без підказок' : L.quiz ? 'Далі: перевір себе' : n < LESSONS.length - 1 ? 'Далі: ' + LESSONS[n + 1].tab : 'Далі: справжня таблиця';
+    $('next').hidden = false; $('hint').hidden = true; tabs(); steps();
+  }
+  const update = () => { paint(); judge(); };
+  // «Покажи, де це»: обводимо місця, потрібні для поточного завдання
+  const place = s => s === 'all' ? 'th[data-all]' : s[0] === '#' ? s : /^[A-D]\d+$/.test(s) ? `[data-id=${s}]` : /^col/.test(s) ? `th[data-col=${s.slice(3)}]` : /^row/.test(s) ? `th[data-row="${s.slice(3)}"]` : `[data-t=${s}]`;
+  function spots(){
+    const on = spotAt < 0 ? [] : L.spots[spotAt].map(s => document.querySelector(place(s)));
+    document.querySelectorAll('.spot').forEach(x => { if (!on.includes(x)) x.classList.remove('spot'); });
+    on.forEach(x => x.classList.add('spot'));
+  }
+
+  // ── Дії учня. Перед кожною зміною зберігаємо стан, щоб її можна було скасувати ──
+  const keep = () => past.push(JSON.stringify([raw, fmt, frozen]));
+  function undo(){ editing = null; if (!past.length) return; [raw, fmt, frozen] = JSON.parse(past.pop()); update(); }
+  function pick(p, q){ commit(); a = p; b = q || p; update(); }
+  function apply(t){
+    commit(); keep(); const [, , key, v] = TOOLS[t];
+    if (!key) frozen = !frozen;
+    else { const ids = all().filter(inSel), off = v === true && ids.every(id => fmt[id][key]); ids.forEach(id => { fmt[id][key] = off ? false : v; }); }
+    update();
+  }
+  function commit(){
+    if (!editing) return; const id = editing, v = bar.value.trim(); editing = null;
+    if (v !== raw[id]) { keep(); raw[id] = v; }
+    update();
+  }
+  function move(dc, dr, grow){
+    const from = grow ? b : a, p = [Math.max(0, Math.min(colsN() - 1, from[0] + dc)), Math.max(1, Math.min(rowsN(), from[1] + dr))];
+    pick(grow ? a : p, p);
+    const td = tds[name(...p)], top = 28 + (frozen && p[1] > 1 ? 40 : 0), y = td.offsetTop;
+    if (p[1] === 1) box.scrollTop = 0; else if (y - top < box.scrollTop) box.scrollTop = y - top; else if (y + 38 > box.scrollTop + box.clientHeight) box.scrollTop = y + 40 - box.clientHeight;
+  }
+  function target(e){
+    const x = e.target.closest('td,th'); if (!x) return null;
+    if (x.dataset.id) { const p = parse(x.dataset.id); return [p, p]; }
+    if (x.dataset.col) { const c = parse(x.dataset.col + 1)[0]; return [[c, 1], [c, rowsN()]]; }
+    if (x.dataset.row) return [[0, +x.dataset.row], [colsN() - 1, +x.dataset.row]];
+    return x.dataset.all ? [[0, 1], [colsN() - 1, rowsN()]] : null;
+  }
+  const table = box.querySelector('table'); let drag = false, again = false; // again: другий дотик до тієї самої клітинки відкриває редагування
+  const hit = e => { const t = target(e); if (t) pick(e.shiftKey ? a : t[0], t[1]); return t; };
+  table.addEventListener('pointerdown', e => { const td = e.target.closest('td'); again = e.pointerType !== 'mouse' && !!td && td.dataset.id === one(); if (e.pointerType === 'mouse' && e.button === 0) drag = !!hit(e); });
+  table.addEventListener('pointerover', e => { if (drag && e.buttons === 1) { const t = target(e); if (t) pick(a, t[1]); } });
+  addEventListener('pointerup', () => { drag = false; });
+  table.addEventListener('click', e => { hit(e); if (again) { again = false; bar.focus(); } });
+  table.addEventListener('dblclick', e => { if (e.target.closest('td')) bar.focus(); });
+  box.addEventListener('scroll', () => { const end = box.scrollTop + box.clientHeight > box.scrollHeight - 12; if (end !== bottom) { bottom = end; judge(); } });
+  $('pr').addEventListener('keydown', e => {
+    const mod = e.ctrlKey || e.metaKey, k = e.code;
+    if (mod && k === 'KeyZ' && e.target !== bar) { e.preventDefault(); undo(); return; }
+    const hot = mod && (e.shiftKey ? {KeyL: 'left', KeyE: 'center', KeyR: 'right'}[k] : {KeyB: 'bold'}[k]);
+    if (hot && e.target !== bar && L.tools.includes(hot)) { e.preventDefault(); apply(hot); return; }
+    if (e.target !== box && !e.target.closest('th')) return;
+    const step = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key];
+    if (step) { e.preventDefault(); move(...step, e.shiftKey); }
+    else if (e.target === box && (e.key === 'Enter' || e.key === 'F2')) { e.preventDefault(); bar.focus(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); keep(); all().filter(inSel).forEach(id => { raw[id] = ''; }); update(); }
+    else if (e.key.length === 1 && e.key !== ' ' && !mod && !e.altKey) { bar.focus(); bar.value = ''; } // друкуєш одразу поверх, як у Таблицях
+  });
+  // після кліку мишею друкувати можна одразу
+  table.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') box.focus({preventScroll: true}); });
+  bar.addEventListener('focus', () => { b = a; editing = name(...a); bar.value = raw[editing]; paint(); });
+  bar.addEventListener('input', () => { if (!editing) editing = name(...a); tds[editing].textContent = bar.value; });
+  bar.addEventListener('blur', commit);
+  bar.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { bar.value = raw[editing]; box.focus({preventScroll: true}); }
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); commit(); box.focus({preventScroll: true}); move(0, 1); }
+  });
+
+  // ── Головна сторінка: приклад «безлад / лад», список уроків і програма ──
+  const DEMO = [['Витрата', 'Дата', 'Сума'], ['Вода', '11.6.26', '1040грн'], ['Обід', '9 черв.', '6850 грн'], ['Намети', '02/06/2026', '2980']];
+  const NEAT = [['Витрата', 'Дата', 'Сума, грн'], ['Вода', '11.06.2026', '1 040'], ['Обід', '09.06.2026', '6 850'], ['Намети', '02.06.2026', '2 980']];
+  let neat = false;
+  function demo(){
+    $('mini').replaceChildren(...(neat ? NEAT : DEMO).flatMap((cells, r) => cells.map((t, c) => {
+      const x = el('span', t); x.style.textAlign = neat ? (c ? 'right' : 'left') : MIX[(r * 2 + c) % 3];
+      x.style.background = neat ? (r ? '#fff' : FILL.head) : FILL['r' + (r * 5 + c * 2 + r % 3) % 6]; if (neat && !r) { x.style.color = '#fff'; x.style.fontWeight = 700; } return x;
+    })));
+    $('tidy').textContent = neat ? 'Повернути безлад' : 'Навести лад';
+  }
+  $('tidy').onclick = () => { neat = !neat; demo(); };
+  const dot = (i, ok) => el('span', ok ? '✓' : String(i), 'dot');
+  function home(){
+    const line = (tag, mark, t, d, state, cls) => { const li = el('li'), x = el(tag, undefined, 'row' + (cls ? ' ' + cls : '')), b = el('span'); b.append(el('b', t), el('small', d)); x.append(mark, b, typeof state === 'string' ? el('em', state) : state); li.append(x); return [li, x]; };
+    $('lessons').replaceChildren(...LESSONS.map((l, i) => { const [li, x] = line('button', dot(i + 1, isDone(i)), l.tab, l.about, isDone(i) ? 'Повторити' : 'Відкрити', isDone(i) && 'won'); x.type = 'button'; x.onclick = () => { location.hash = 'urok-' + (i + 1); }; return li; }),
+      (() => { const [li, x] = line('button', dot(7), 'Справжня таблиця', 'завдання у твоїх Google Таблицях', 'Відкрити'); x.type = 'button'; x.onclick = () => { location.hash = 'praktyka'; }; return li; })());
+    const whole = MODULES.every(m => m.ready) && finished(), club = el('em');
+    if (whole) { const a = el('a', 'Увійти'); a.href = CLUB_URL; club.append(a); } else club.textContent = 'Після курсу';
+    $('plan').replaceChildren(...MODULES.slice(1).map((m, i) => line('div', '', `Модуль ${i + 2}. ${m.t}`, m.d, m.ready ? 'Відкрито' : 'Готується')[0]), line('div', '', 'Клуб крапки з комою', 'бонус: гра, реєстр і клубна картка', club)[0]);
+    const first = LESSONS.findIndex((_, i) => !isDone(i));
+    $('start').textContent = first < 0 ? 'Повторити з початку' : first ? 'Продовжити: ' + LESSONS[first].tab : 'Почати перший урок';
+    $('start').onclick = () => { location.hash = 'urok-' + (Math.max(0, first) + 1); };
+    demo();
+  }
+
+  // ── Урок: список ліворуч і три кроки ──
+  let step = 0;
+  function tabs(real){
+    const item = (i, t, on, hash) => { const x = el('button', undefined, i <= LESSONS.length && isDone(i - 1) ? 'won' : ''); x.type = 'button'; x.append(dot(i, i <= LESSONS.length && isDone(i - 1)), t); if (on) x.setAttribute('aria-current', 'page'); x.onclick = () => { location.hash = hash; }; return x; };
+    $('tabs').replaceChildren(...LESSONS.map((l, i) => item(i + 1, l.tab, !real && i === n, 'urok-' + (i + 1))), item(LESSONS.length + 1, 'Справжня таблиця', real, 'praktyka'));
+  }
+  const PARTS = ['s0', 's1', 'pr', 'quiz', 'own'];
+  const names5 = ['Подивись', 'Прочитай', 'Спробуй', 'Перевір себе', 'У своїй таблиці'];
+  function steps(){
+    $('steps').classList.toggle('five', !!L.quiz);
+    $('steps').replaceChildren(...(L.quiz ? names5 : [L.video ? 'Подивись' : 'Задача', 'Прочитай', 'Спробуй']).map((t, i) => {
+      const li = el('li'), x = el('button'), ok = L.quiz && i > 1 ? !!passed[PARTS[i]] : i < step || (i === 2 && won); x.type = 'button'; x.className = ok ? (i < step ? 'past won' : 'won') : ''; x.setAttribute('aria-label', t);
+      x.append(dot(i + 1, ok), el('b', t)); x.lastChild.style.fontWeight = 'inherit'; if (i === step) x.setAttribute('aria-current', 'step'); x.onclick = () => turn(i); li.append(x); return li; }));
+  }
+  function turn(i){
+    step = i; PARTS.forEach((id, k) => { $(id).hidden = k !== i; }); $('words').hidden = i !== 0 || !L.full;
+    if (i === 2 && fresh) { box.scrollTop = 0; fresh = false; } // поки таблиця схована, прокрутка не скидається
+    const v = $('video'); if (i === 0 && L.video && !L.full && !calm) v.play().catch(() => {}); else v.pause();
+    steps(); scrollTo(0, 0);
+  }
+  // Кнопка після практики: друга задача, запитання або наступний урок
+  $('next').onclick = () => {
+    if (L.more && !round) { round = 1; L = {...LESSONS[n], ...LESSONS[n].more}; practice(); $('do').textContent = L.doit; $('hint').textContent = 'Усе-таки підказати'; scrollTo(0, 0); }
+    else if (L.quiz) turn(3); else nextLesson();
+  };
+  const nextLesson = () => { location.hash = n < LESSONS.length - 1 ? 'urok-' + (n + 2) : 'praktyka'; };
+
+  // ── Повний урок: розділи відео, конспект, запитання, своя таблиця ──
+  const time = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  function chapters(){
+    const list = L.full && (window.VIDEO || {})[L.video] || [], v = $('video'); $('chap').hidden = !list.length;
+    $('chap').replaceChildren(...list.map(c => { const x = el('button'); x.type = 'button'; x.append(el('span', time(c.t)), c.name); x.onclick = () => { v.currentTime = c.t + .05; v.play().catch(() => {}); }; return x; }));
+    $('said').replaceChildren(...list.flatMap(c => { const p = el('p'); p.append(el('b', c.name + '. '), c.text); return p; }));
+    v.ontimeupdate = () => { const now = list.findLastIndex(c => v.currentTime >= c.t); [...$('chap').children].forEach((x, i) => i === now ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); };
+  }
+  const BLOCK = {
+    h: t => el('h3', t), p: t => el('p', t), tip: t => el('p', t, 'tip'), err: t => el('h4', t, 'err'), shot: p => shot(p), names: items => names(items),
+    table: (head, rows, code) => { const t = el('table'), line = (tag, cells) => { const r = el('tr'); r.append(...cells.map(c => el(tag, c, tag === 'td' && c.startsWith('=') ? 'code' : ''))); return r; }; t.append(line('th', head), ...rows.map(r => line('td', r))); return t; },
+    pair: (...two) => { const x = el('div', undefined, 'pair'); x.append(...two.map(p => { const f = shot(p); f.classList.toggle('no', !!p.bad); f.prepend(el('h4', p.head)); return f; })); return x; }
+  };
+  function quiz(){
+    right = L.quiz.map(() => false); const go = el('button', 'Далі: у своїй таблиці', 'btn'); go.type = 'button'; go.hidden = true; go.onclick = () => turn(4);
+    $('quiz').replaceChildren(...L.quiz.map((q, k) => {
+      const f = el('fieldset'), why = el('p', '', 'why'); why.setAttribute('aria-live', 'polite'); f.append(el('legend', `${k + 1}. ${q.q}`));
+      const all = q.a.map(([t, say, yes]) => { const x = el('button', t, 'ans'); x.type = 'button'; x.onclick = () => {
+        x.classList.add(yes ? 'yes' : 'no'); why.textContent = say; if (!yes) { x.disabled = true; return; }
+        all.forEach(y => { y.disabled = true; }); right[k] = true; if (right.every(Boolean)) { passed.quiz = true; remember(); go.hidden = false; tabs(); steps(); } }; return x; });
+      f.append(...all, why); return f; }), go);
+  }
+  function own(){
+    const card = el('div', undefined, 'sheetcard'), go = el('button', n < LESSONS.length - 1 ? 'Наступний урок: ' + LESSONS[n + 1].tab : 'Далі', 'btn'), key = SAVE + '-svoia-' + (n + 1); let on = []; try { on = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+    card.append(el('h3', 'Розминка: таблиця Ані у справжніх Google Таблицях'), el('p', 'Скопіюй її собі, відкрий аркуш «Виїзд» і зроби те саме, що в першій задачі. Має вийти 19 900.'));
+    if (sheetId) { const a = el('a', 'Скопіювати собі', 'btn'); a.href = `https://docs.google.com/spreadsheets/d/${sheetId}/copy`; a.target = '_blank'; a.rel = 'noopener'; card.append(a); }
+    const box = el('div'); box.append(...L.own.map((t, i) => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !!on[i]; c.onchange = () => { on[i] = c.checked; try { localStorage.setItem(key, JSON.stringify(on)); } catch (e) {} mark(); }; l.append(c, el('span', t)); return l; }));
+    const mark = () => { passed.own = L.own.every((_, i) => on[i]); steps(); }; passed.own = L.own.every((_, i) => on[i]);
+    go.type = 'button'; go.onclick = nextLesson; $('own').replaceChildren(card, el('h3', 'А тепер твоя робоча таблиця, 5 хвилин'), box, go);
+  }
+  document.querySelectorAll('[data-go]').forEach(x => { x.onclick = () => turn(+x.dataset.go); });
+  // Адреса сторінки каже, що показати: #urok-1 … #urok-6, #praktyka або головна
+  function route(){
+    const m = location.hash.match(/^#urok-([1-9])$/), i = m ? +m[1] - 1 : -1, real = location.hash === '#praktyka', lesson = !!LESSONS[i];
+    $('home').hidden = lesson || real; $('course').hidden = !(lesson || real); $('menu').hidden = !(lesson || real); $('lesson').hidden = !lesson; $('real').hidden = !real; $('video').pause();
+    if (lesson) load(i); else if (real) tabs(true); else home();
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+  $('logo').onclick = $('menu').onclick = () => { location.hash = ''; };
+
+  // ── Відкрити урок ──
+  function practice(){
+    raw = {}; fmt = {}; tds = {}; past = []; editing = null; won = false; spotAt = -1; bottom = false; frozen = !!L.frozen; a = b = [0, 1];
+    const th = (label, key, v, aria) => { const t = el('th'), x = el('button', label); t.dataset[key] = v; x.type = 'button'; x.tabIndex = -1; x.setAttribute('aria-label', aria); t.append(x); return t; };
+    const top = el('tr'); top.append(th('', 'all', 1, 'Виділити все'), ...[...L.cols].map(c => th(c, 'col', c, 'Стовпець ' + c))); $('cols').replaceChildren(top);
+    body.replaceChildren(...L.rows.map((cells, y) => {
+      const tr = el('tr'), r = y + 1; if (r === L.total) tr.className = 'total'; tr.append(th(r, 'row', r, 'Рядок ' + r));
+      cells.forEach((v, c) => { const id = name(c, r), td = el('td'); td.dataset.id = id; raw[id] = v; fmt[id] = {b: !!L.head && r === 1, f: L.head && r === 1 ? 'head' : '', ...(L.start ? L.start(id, c, r) : {})}; tds[id] = td; tr.append(td); });
+      return tr;
+    }));
+    orig = {...raw}; box.scrollTop = 0; fresh = true; box.style.maxHeight = L.rows.length < 12 ? 'none' : '';
+    const un = el('button', '↶ Скасувати', 'tool'); un.type = 'button'; un.id = 'undo'; un.title = 'Скасувати (Ctrl+Z)'; un.onclick = undo;
+    $('tools').replaceChildren(un, ...L.tools.map(t => {
+      const [label, tip, , , color] = TOOLS[t], x = el('button', label, 'tool'); x.type = 'button'; x.dataset.t = t; x.title = tip; x.setAttribute('aria-label', tip); x.onclick = () => apply(t);
+      if (t === 'bold') x.style.fontWeight = 700; if (color) { const i = el('i'); i.style.background = color; x.prepend(i); } return x;
+    }));
+    $('tasks').replaceChildren(...L.tasks.map(t => { const li = el('li'); li.append(el('span', t[0])); return li; }));
+    $('next').hidden = true; $('hint').hidden = false; update();
+  }
+  function load(i){
+    n = i; L = LESSONS[i]; round = 0; passed = {}; $('hint').textContent = 'Покажи, де це';
+    $('where').textContent = `Урок ${i + 1} з ${LESSONS.length}`; $('title').textContent = L.title;
+    $('who').textContent = L.who; $('story').replaceChildren(...el('p', L.story).childNodes); $('do').textContent = L.doit;
+    const v = $('video'); v.hidden = !L.video; $('s0').classList.toggle('solo', !L.video); $('s0').classList.toggle('full', !!L.full);
+    if (L.video) { v.poster = `video/${L.video}.jpg`; v.src = `video/${L.video}.mp4`; v.setAttribute('aria-label', 'Відео без звуку, пояснення написані в кадрі. ' + L.alt); } else v.removeAttribute('src');
+    const list = (tag, items) => { const x = el(tag); x.append(...items.map((s, k) => { const li = el('li'); li.append(el('span', s), ...(L.shots || []).filter(p => p.after === k + 1).map(shot)); return li; })); return x; };
+    if (L.read) $('text').replaceChildren(...L.read.map(([k, ...x]) => BLOCK[k](...x))); else $('text').replaceChildren(el('p', L.why), ...(L.shots || []).filter(p => !p.after).map(shot), ...(L.names ? [names(L.names)] : []), ...(L.steps ? [el('h3', 'Як це зробити у Google Таблицях'), list('ol', L.steps)] : [list('ul', L.list)]), el('p', L.tip, 'tip'));
+    chapters(); if (L.quiz) { quiz(); own(); } else ['quiz', 'own'].forEach(id => $(id).replaceChildren());
+    tabs(); practice(); turn(0);
+  }
+  // Скрін справжньої таблиці: img/<файл>.png, розмір і рамки [x, y, ширина, висота, номер, де номер: r праворуч, t зверху, d знизу, інакше ліворуч] у точках картинки
+  function shot(p){
+    const f = el('figure', undefined, 'shot'), pic = el('div', undefined, 'pic'), img = el('img'), [w, h] = p.size;
+    img.src = `img/${p.img}.png`; img.alt = p.alt; img.width = w; img.height = h; pic.style.maxWidth = (p.show || w) + 'px'; pic.style.minWidth = p.show || p.head ? 0 : Math.min(w, 600) + 'px'; pic.append(img);
+    p.marks.forEach(([x, y, mw, mh, no, side]) => { const b = el('b', undefined, side); Object.assign(b.style, { left: x / w * 100 + '%', top: y / h * 100 + '%', width: mw / w * 100 + '%', height: mh / h * 100 + '%' }); if (no) b.append(el('i', String(no))); pic.append(b); });
+    f.tabIndex = 0; f.append(pic); if (p.note) f.append(el('figcaption', p.note)); return f;
+  }
+  // Підписи до рамок на скріні першого уроку
+  const names = items => { const ul = el('ul', undefined, 'names'); ul.append(...items.map((t, i) => { const li = el('li'); li.append(el('i', String(i + 1)), el('span', t)); return li; })); return ul; };
+  $('reset').onclick = () => { practice(); steps(); };
+  $('hint').onclick = () => { const i = L.check(view()).findIndex(d => !d); if (i >= 0) { spotAt = i; judge(); } };
+
+  // Кнопка «Скопіювати собі»: із посилання беремо ID таблиці й відкриваємо вікно створення копії
+  const sheetId = (PRACTICE_SHEET.match(/[-\w]{25,}/) || [''])[0];
+  $('copy').hidden = !sheetId; $('soon').hidden = !!sheetId;
+  if (sheetId) $('copy').href = `https://docs.google.com/spreadsheets/d/${sheetId}/copy`;
+
+  route();
+})();
+</script>
+</body>
+</html>
